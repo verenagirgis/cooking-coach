@@ -2,7 +2,7 @@ import type { Recipe } from "./recipe.ts";
 import type { Unit } from "./units.ts";
 
 const amt = (quantity: number | null, unit: Unit | null = null, quantityMax: number | null = null) => ({ quantity, quantityMax, unit });
-const ing = (id: string, name: string, a: ReturnType<typeof amt>, preparation: string | null = null, optional = false) => ({ id, name, ...a, preparation, optional });
+const ing = (id: string, name: string, a: ReturnType<typeof amt>, preparation: string | null = null, optional = false) => ({ id, name, originalName: null, ...a, preparation, optional });
 const used = (text: string, ingredientId: string, a: ReturnType<typeof amt>) => ({ text, ingredientId, ...a });
 const time = (label: string, min: number, max = min) => ({ label, minSeconds: min * 60, maxSeconds: max * 60 });
 

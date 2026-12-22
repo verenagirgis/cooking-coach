@@ -1,7 +1,7 @@
 import type { Recipe } from "../src/core/recipe.ts";
 
 const q = (quantity: number | null, unit: Recipe["ingredients"][0]["unit"] = null, quantityMax: number | null = null) => ({ quantity, unit, quantityMax });
-const ing = (id: string, name: string, amount: ReturnType<typeof q>, preparation: string | null = null) => ({ id, name, ...amount, preparation, optional: false });
+const ing = (id: string, name: string, amount: ReturnType<typeof q>, preparation: string | null = null) => ({ id, name, originalName: null, ...amount, preparation, optional: false });
 
 export const pancakes: Recipe = {
   title: "Buttermilk Pancakes",

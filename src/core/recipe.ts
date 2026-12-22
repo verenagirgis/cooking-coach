@@ -15,6 +15,7 @@ const quantityFields = {
 export const IngredientSchema = z.object({
   id: z.string().describe("Short unique slug, e.g. 'brown-sugar'."),
   name: z.string().describe("The food only, singular or plural as written: 'all-purpose flour'. No amount or preparation."),
+  originalName: z.string().nullable().describe("If the recipe is not in English: the ingredient's name exactly as the recipe writes it. An exact substring. null for an English recipe."),
   ...quantityFields,
   preparation: z.string().nullable().describe("e.g. 'finely chopped', 'at room temperature', 'divided'. null if none."),
   optional: z.boolean(),
@@ -33,7 +34,7 @@ export const TimingSchema = z.object({
 });
 
 export const StepSchema = z.object({
-  text: z.string().describe("The instruction, in the recipe's own words."),
+  text: z.string().describe("The instruction, in the recipe's own words, translated if it is not in English."),
   ingredientIds: z.array(z.string()).describe("ids of every ingredient used in this step."),
   amounts: z.array(AmountSchema).describe("Ingredient amounts written in the step text. Exclude temperatures, times and pan sizes."),
   timings: z.array(TimingSchema).describe("Durations the cook must wait. Empty if none."),
@@ -55,6 +56,8 @@ const stem = (w: string) => w.replace(/(ies)$/, "y").replace(/(oes)$/, "o").repl
 export const words = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").split(/[^a-z0-9]+/).filter(Boolean).map(stem);
 
+const plain = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+
 /**
  * Finds what a schema cannot: invented ingredients, dangling references, and
  * amounts that are not really in the step. Repairs what is safe to repair and
@@ -69,6 +72,13 @@ export function checkRecipe(recipe: Recipe, source: string): { recipe: Recipe; w
     let id = ing.id;
     for (let n = 2; ids.has(id); n++) id = `${ing.id}-${n}`;
     ids.add(id);
+    if (ing.originalName) {
+      // A translated name cannot be looked up, so the original must be there word for word.
+      if (!plain(source).includes(plain(ing.originalName))) {
+        warnings.push(`"${ing.name}" (${ing.originalName}) does not appear in the original recipe text. Check it before you cook.`);
+      }
+      return { ...ing, id };
+    }
     const significant = words(ing.name).filter((w) => w.length > 2 && !STOP.has(w));
     if (significant.length && !significant.some((w) => sourceWords.has(w))) {
       warnings.push(`"${ing.name}" does not appear in the original recipe text. Check it before you cook.`);

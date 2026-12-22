@@ -22,6 +22,8 @@ Rules:
 - For "1 (14 oz) can tomatoes", quantity is 1, unit is can, and preparation holds "14 oz".
 - Keep the recipe's steps and their order. Split a step only when it holds several separate actions that a cook would do one after another. Never merge steps.
 - Drop leading step numbers and headings from step text. Leave out story text, tips, comments and adverts.
+- If the recipe is not in English, translate everything to plain English and put each ingredient's own name in originalName. Translate only: do not adapt the dish or its amounts.
+- Spoon measures: a "cucharada", "cuillère à soupe", "大さじ" is a tbsp; a "cucharadita", "cuillère à café", "小さじ" is a tsp. A cup is not the same everywhere: for a Japanese カップ use 200 ml each. For a measure with no exact equal, such as "un vaso" or "une noix de beurre", use a null quantity and unit and put it, translated, in preparation.
 - Convert times to seconds. "8 to 10 minutes" is minSeconds 480, maxSeconds 600.`;
 
 export interface ParseOutcome {

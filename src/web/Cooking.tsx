@@ -115,7 +115,7 @@ function Ingredients({ session, onCheck }: { session: Session; onCheck(id: strin
               <label>
                 <input type="checkbox" checked={checked.includes(i.id)} onChange={(e) => onCheck(i.id, e.target.checked)} />
                 <span className="amount">{amount}</span>
-                <span>{i.name}{i.preparation && <small>, {i.preparation}</small>}{i.optional && <small> (optional)</small>}</span>
+                <span>{i.name}{i.preparation && <small>, {i.preparation}</small>}{i.optional && <small> (optional)</small>}{i.originalName && <small className="original">{i.originalName}</small>}</span>
               </label>
             </li>
           );

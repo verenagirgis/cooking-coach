@@ -97,3 +97,6 @@ header h1 { font-size: 1.25rem; }
   .mic { min-height: 3rem; }
   .privacy { font-size: .8125rem; }
 }
+
+/* The name on the packet, when the recipe was translated. */
+.ingredients .original { display: block; }

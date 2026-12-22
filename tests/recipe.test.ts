@@ -65,3 +65,12 @@ describe("findIngredients", () => {
     expect(findIngredients(pancakes, "vanilla")).toEqual([]);
   });
 });
+
+describe("translated recipes", () => {
+  const translated = (originalName: string) => checkRecipe({
+    title: "Nikujaga", servings: 4, steps: [],
+    ingredients: [{ id: "beef", name: "beef", originalName, quantity: 200, quantityMax: null, unit: "g", preparation: null, optional: false }],
+  }, "材料\n牛肉 200g").warnings;
+  it("accepts an ingredient whose original name is in the source, in any script", () => expect(translated("牛肉")).toEqual([]));
+  it("flags an ingredient the source never named", () => expect(translated("豚肉")[0]).toContain("豚肉"));
+});

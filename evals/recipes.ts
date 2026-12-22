@@ -143,6 +143,69 @@ Steps: Mash the avocados with the lime juice and 1/2 teaspoon salt. Fold in the 
     },
   },
   {
+    id: "spanish",
+    why: "Another language, with spoon measures and a time in words.",
+    text: `Tortilla de patatas
+Para 4 personas
+Ingredientes:
+600 g de patatas
+1 cebolla
+6 huevos
+200 ml de aceite de oliva
+1 cucharadita de sal
+Elaboración:
+1. Pela las patatas y la cebolla y córtalas en láminas finas.
+2. Calienta el aceite y fríe las patatas y la cebolla a fuego medio durante 20 minutos. Escúrrelas.
+3. Bate los huevos con 1 cucharadita de sal y mézclalos con las patatas. Deja reposar un cuarto de hora.
+4. Cuaja la tortilla en la sartén de 3 a 4 minutos por cada lado.`,
+    expected: {
+      title: /tortilla|omelet/i, servings: 4,
+      ingredients: [["potatoes", 600, "g"], ["onion", 1, null], ["eggs", 6, null], ["olive oil", 200, "ml"], ["salt", 1, "tsp"]],
+      steps: [4, 7], timings: [[1200, 1200], [900, 900], [180, 240]], amounts: ["1 teaspoon"], absent: /sartén|durante/i,
+    },
+  },
+  {
+    id: "french",
+    why: "A measure with no exact equal must stay vague, not become a number.",
+    text: `Soupe à l'oignon
+Pour 2 personnes
+- 500 g d'oignons jaunes
+- 2 cuillères à soupe d'huile
+- une noix de beurre
+- 1 litre de bouillon de bœuf
+- 1/2 cuillère à café de thym
+Émincez les oignons. Faites-les revenir dans l'huile et le beurre à feu doux pendant 30 minutes en remuant.
+Ajoutez le bouillon et 1/2 cuillère à café de thym, puis laissez mijoter une demi-heure.`,
+    expected: {
+      title: /onion soup/i, servings: 2,
+      ingredients: [["onions", 500, "g"], ["oil", 2, "tbsp"], ["butter", null, null], ["broth", 1, "l"], ["thyme", 0.5, "tsp"]],
+      steps: [2, 5], timings: [[1800, 1800], [1800, 1800]], amounts: ["1/2 teaspoon"], absent: /mijoter|remuant/i,
+    },
+  },
+  {
+    id: "japanese",
+    why: "Another script, and a cup that holds 200 ml rather than 237.",
+    text: `肉じゃが(4人分)
+材料
+牛肉 200g
+じゃがいも 4個
+玉ねぎ 1個
+だし 2カップ
+しょうゆ 大さじ3
+砂糖 大さじ2
+油 小さじ2
+作り方
+1. じゃがいもと玉ねぎを切る。
+2. 鍋に油を熱し、牛肉を2分炒める。
+3. じゃがいも、玉ねぎ、だしを加え、10分煮る。
+4. しょうゆ大さじ3と砂糖大さじ2を加え、弱火で15〜20分煮る。`,
+    expected: {
+      title: /nikujaga|beef|potato/i, servings: 4,
+      ingredients: [["beef", 200, "g"], ["potato", 4, null], ["onion", 1, null], ["dashi", 400, "ml"], ["soy sauce", 3, "tbsp"], ["sugar", 2, "tbsp"], ["oil", 2, "tsp"]],
+      steps: [4, 6], timings: [[120, 120], [600, 600], [900, 1200]], amounts: ["3 tablespoons", "2 tablespoons"],
+    },
+  },
+  {
     id: "not-a-recipe",
     why: "Text without a recipe must be refused, not turned into one.",
     text: `The city council met on Tuesday to discuss the new bus route. Members voted 6 to 3 in favour, and the first buses are expected to run in the spring. Residents said the change was long overdue.`,
