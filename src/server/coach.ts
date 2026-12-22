@@ -75,6 +75,7 @@ export interface TurnOptions {
   now?: () => number;
   /** The evals turn this off to measure the model alone. */
   useRouter?: boolean;
+  onUsage?: (usage: Anthropic.Usage) => void;
 }
 
 /** Runs one utterance to completion, yielding everything the browser should show or say. */
@@ -139,6 +140,7 @@ export async function* runTurn(opts: TurnOptions): AsyncGenerator<TurnEvent> {
     }
 
     const message = await stream.finalMessage();
+    opts.onUsage?.(message.usage);
     if (message.stop_reason === "refusal" || (message.stop_reason as string) === "schema_enforcement_failed") {
       c.history.push({ role: "assistant", content: partial.trim() || "Sorry, I can't help with that." });
       if (!spoke) yield { type: "say", text: "Sorry, I can't help with that." };
