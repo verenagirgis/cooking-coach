@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "phrases": 6,
+    "fast": null,
+    "model": {
+      "turns": 6,
+      "true": {
+        "p50": 2437,
+        "p95": 2587
+      },
+      "app": {
+        "p50": 1573,
+        "p95": 1858
+      },
+      "recognition": {
+        "p50": 519,
+        "p95": 731
+      },
+      "server": {
+        "p50": 938,
+        "p95": 1039
+      },
+      "synthesis": {
+        "p50": 154,
+        "p95": 295
+      }
+    }
+  },
+  "spoken": [
+    "set a timer for the pasta",
+    "I don't have buttermilk",
+    "double the recipe",
+    "how much flour do I need",
+    "why do I soak the chicken",
+    "convert to grams"
+  ],
+  "transcript": [
+    "You set a timer for the pasta",
+    "Coach Of course. 9 minutes for the pasta, starting now. I'll let you know.",
+    "You I don't have buttermilk",
+    "Coach Not to worry. Instead of 1 cup of buttermilk, use 1 tablespoon of lemon juice or white vinegar, topped up with milk to 1 cup. Let it stand for 5 minutes. That's a standard swap, not from this recipe, so it may turn out a little different.",
+    "You double the recipe",
+    "Coach Doubled. That makes about 8 servings. Cooking times may change, so have a look a little early.",
+    "You how much flour do I need",
+    "Coach 2 cups of all-purpose flour.",
+    "You why do I soak the chicken",
+    "Coach The recipe doesn't say why, but generally buttermilk helps make the chicken tender and juicy, and the salt in it seasons the meat right through.",
+    "Coach It also helps the flour cling when you coat it.",
+    "You convert to grams",
+    "Coach Amounts are now in grams and millilitres."
+  ],
+  "samples": [
+    {
+      "path": "model",
+      "total": 1572.8999999761581,
+      "recognition": 518.8000000119209,
+      "server": 1039.3999999761581,
+      "synthesis": 14.699999988079071,
+      "repliedAt": 10668.299999952316,
+      "trueTotal": 2423.629166642824
+    },
+    {
+      "path": "model",
+      "total": 1357.800000011921,
+      "recognition": 377.10000002384186,
+      "server": 973.1999999880791,
+      "synthesis": 7.5,
+      "repliedAt": 16794.099999964237,
+      "trueTotal": 2304.679166654747
+    },
+    {
+      "path": "model",
+      "total": 1822.5,
+      "recognition": 730.6999999880791,
+      "server": 937.5,
+      "synthesis": 154.30000001192093,
+      "repliedAt": 22984.099999964237,
+      "trueTotal": 2470.137499988079
+    },
+    {
+      "path": "model",
+      "total": 1618.199999988079,
+      "recognition": 531.3000000119209,
+      "server": 848.6000000238419,
+      "synthesis": 238.29999995231628,
+      "repliedAt": 29578.299999952316,
+      "trueTotal": 2436.504166642826
+    },
+    {
+      "path": "model",
+      "total": 1858.300000011921,
+      "recognition": 661.7000000476837,
+      "server": 972.8999999761581,
+      "synthesis": 223.69999998807907,
+      "repliedAt": 36190.09999996424,
+      "trueTotal": 2502.949999988079
+    },
+    {
+      "path": "model",
+      "total": 1263.800000011921,
+      "recognition": 193.69999998807907,
+      "server": 774.8000000119209,
+      "synthesis": 295.30000001192093,
+      "repliedAt": 42355.89999997616,
+      "trueTotal": 2586.9375
+    }
+  ]
+}

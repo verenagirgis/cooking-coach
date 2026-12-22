@@ -1,0 +1,2312 @@
+{
+  "summary": {
+    "model": "claude-opus-5-6",
+    "recipes": 10,
+    "fieldAccuracy": "99.6%",
+    "fields": "250/251",
+    "perfectRecipes": 9,
+    "seconds": {
+      "p50": 6,
+      "max": 7.8
+    }
+  },
+  "results": [
+    {
+      "id": "clean",
+      "why": "The easy case: tidy lists and one time per step.",
+      "seconds": 7.5,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "olive oil: found",
+          "ok": true
+        },
+        {
+          "field": "olive oil: quantity",
+          "ok": true
+        },
+        {
+          "field": "olive oil: unit",
+          "ok": true
+        },
+        {
+          "field": "lentils: found",
+          "ok": true
+        },
+        {
+          "field": "lentils: quantity",
+          "ok": true
+        },
+        {
+          "field": "lentils: unit",
+          "ok": true
+        },
+        {
+          "field": "garlic: found",
+          "ok": true
+        },
+        {
+          "field": "garlic: quantity",
+          "ok": true
+        },
+        {
+          "field": "garlic: unit",
+          "ok": true
+        },
+        {
+          "field": "onion: found",
+          "ok": true
+        },
+        {
+          "field": "onion: quantity",
+          "ok": true
+        },
+        {
+          "field": "onion: unit",
+          "ok": true
+        },
+        {
+          "field": "broth: found",
+          "ok": true
+        },
+        {
+          "field": "broth: quantity",
+          "ok": true
+        },
+        {
+          "field": "broth: unit",
+          "ok": true
+        },
+        {
+          "field": "cumin: found",
+          "ok": true
+        },
+        {
+          "field": "cumin: quantity",
+          "ok": true
+        },
+        {
+          "field": "cumin: unit",
+          "ok": true
+        },
+        {
+          "field": "lemon: found",
+          "ok": true
+        },
+        {
+          "field": "lemon: quantity",
+          "ok": true
+        },
+        {
+          "field": "lemon: unit",
+          "ok": true
+        },
+        {
+          "field": "salt: found",
+          "ok": true
+        },
+        {
+          "field": "salt: quantity",
+          "ok": true
+        },
+        {
+          "field": "salt: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 300-300",
+          "ok": true
+        },
+        {
+          "field": "timing 30-30",
+          "ok": true
+        },
+        {
+          "field": "timing 1200-1200",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "step amount \"1 teaspoon\"",
+          "ok": true
+        },
+        {
+          "field": "step amount \"6 cups\"",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Lemon Lentil Soup",
+        "servings": 6,
+        "ingredients": [
+          {
+            "id": "olive-oil",
+            "name": "olive oil",
+            "originalName": null,
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "onion",
+            "name": "onion",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": "diced",
+            "optional": false
+          },
+          {
+            "id": "garlic",
+            "name": "garlic",
+            "originalName": null,
+            "quantity": 3,
+            "quantityMax": null,
+            "unit": "clove",
+            "preparation": "minced",
+            "optional": false
+          },
+          {
+            "id": "red-lentils",
+            "name": "red lentils",
+            "originalName": null,
+            "quantity": 1.5,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": "rinsed",
+            "optional": false
+          },
+          {
+            "id": "vegetable-broth",
+            "name": "vegetable broth",
+            "originalName": null,
+            "quantity": 6,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "ground-cumin",
+            "name": "ground cumin",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "tsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "lemon",
+            "name": "lemon",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": "juiced",
+            "optional": false
+          },
+          {
+            "id": "salt",
+            "name": "salt",
+            "originalName": null,
+            "quantity": null,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": "to taste",
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Heat the olive oil in a large pot.",
+            "ingredientIds": [
+              "olive-oil"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Cook the onion for 5 minutes, until soft.",
+            "ingredientIds": [
+              "onion"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "onion",
+                "minSeconds": 300,
+                "maxSeconds": 300
+              }
+            ]
+          },
+          {
+            "text": "Stir in the garlic and 1 teaspoon cumin and cook for 30 seconds.",
+            "ingredientIds": [
+              "garlic",
+              "ground-cumin"
+            ],
+            "amounts": [
+              {
+                "text": "1 teaspoon",
+                "ingredientId": "ground-cumin",
+                "quantity": 1,
+                "quantityMax": null,
+                "unit": "tsp"
+              }
+            ],
+            "timings": [
+              {
+                "label": "garlic",
+                "minSeconds": 30,
+                "maxSeconds": 30
+              }
+            ]
+          },
+          {
+            "text": "Add the lentils and 6 cups broth.",
+            "ingredientIds": [
+              "red-lentils",
+              "vegetable-broth"
+            ],
+            "amounts": [
+              {
+                "text": "6 cups",
+                "ingredientId": "vegetable-broth",
+                "quantity": 6,
+                "quantityMax": null,
+                "unit": "cup"
+              }
+            ],
+            "timings": []
+          },
+          {
+            "text": "Simmer for 20 minutes.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "soup",
+                "minSeconds": 1200,
+                "maxSeconds": 1200
+              }
+            ]
+          },
+          {
+            "text": "Stir in the lemon juice and salt to taste.",
+            "ingredientIds": [
+              "lemon",
+              "salt"
+            ],
+            "amounts": [],
+            "timings": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "metric-ranges",
+      "why": "Metric units, ranges, and hours mixed with minutes.",
+      "seconds": 6.6,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "olive oil: found",
+          "ok": true
+        },
+        {
+          "field": "olive oil: quantity",
+          "ok": true
+        },
+        {
+          "field": "olive oil: unit",
+          "ok": true
+        },
+        {
+          "field": "olive oil: max",
+          "ok": true
+        },
+        {
+          "field": "rosemary: found",
+          "ok": true
+        },
+        {
+          "field": "rosemary: quantity",
+          "ok": true
+        },
+        {
+          "field": "rosemary: unit",
+          "ok": true
+        },
+        {
+          "field": "rosemary: max",
+          "ok": true
+        },
+        {
+          "field": "flour: found",
+          "ok": true
+        },
+        {
+          "field": "flour: quantity",
+          "ok": true
+        },
+        {
+          "field": "flour: unit",
+          "ok": true
+        },
+        {
+          "field": "water: found",
+          "ok": true
+        },
+        {
+          "field": "water: quantity",
+          "ok": true
+        },
+        {
+          "field": "water: unit",
+          "ok": true
+        },
+        {
+          "field": "yeast: found",
+          "ok": true
+        },
+        {
+          "field": "yeast: quantity",
+          "ok": true
+        },
+        {
+          "field": "yeast: unit",
+          "ok": true
+        },
+        {
+          "field": "salt: found",
+          "ok": true
+        },
+        {
+          "field": "salt: quantity",
+          "ok": true
+        },
+        {
+          "field": "salt: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 43200-64800",
+          "ok": true
+        },
+        {
+          "field": "timing 7200-7200",
+          "ok": true
+        },
+        {
+          "field": "timing 1500-1800",
+          "ok": true
+        },
+        {
+          "field": "timing 600-600",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "step amount \"2 tbsp\"",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Overnight Focaccia",
+        "servings": 12,
+        "ingredients": [
+          {
+            "id": "flour",
+            "name": "strong white flour",
+            "originalName": null,
+            "quantity": 500,
+            "quantityMax": null,
+            "unit": "g",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "water",
+            "name": "water",
+            "originalName": null,
+            "quantity": 400,
+            "quantityMax": null,
+            "unit": "ml",
+            "preparation": "lukewarm",
+            "optional": false
+          },
+          {
+            "id": "yeast",
+            "name": "dried yeast",
+            "originalName": null,
+            "quantity": 7,
+            "quantityMax": null,
+            "unit": "g",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "salt",
+            "name": "fine salt",
+            "originalName": null,
+            "quantity": 10,
+            "quantityMax": null,
+            "unit": "g",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "olive-oil",
+            "name": "olive oil",
+            "originalName": null,
+            "quantity": 4,
+            "quantityMax": 5,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "rosemary",
+            "name": "rosemary",
+            "originalName": null,
+            "quantity": 2,
+            "quantityMax": 3,
+            "unit": "sprig",
+            "preparation": null,
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Mix the flour, water, yeast and salt to a wet dough.",
+            "ingredientIds": [
+              "flour",
+              "water",
+              "yeast",
+              "salt"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Cover and chill for 12 to 18 hours.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "dough",
+                "minSeconds": 43200,
+                "maxSeconds": 64800
+              }
+            ]
+          },
+          {
+            "text": "Pour 2 tbsp olive oil into a 23 x 33 cm tin, tip in the dough and leave for 2 hours.",
+            "ingredientIds": [
+              "olive-oil"
+            ],
+            "amounts": [
+              {
+                "text": "2 tbsp",
+                "ingredientId": "olive-oil",
+                "quantity": 2,
+                "quantityMax": null,
+                "unit": "tbsp"
+              }
+            ],
+            "timings": [
+              {
+                "label": "dough",
+                "minSeconds": 7200,
+                "maxSeconds": 7200
+              }
+            ]
+          },
+          {
+            "text": "Heat the oven to 220C.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Dimple the dough, scatter over the rosemary and bake for 25-30 minutes.",
+            "ingredientIds": [
+              "rosemary"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "focaccia",
+                "minSeconds": 1500,
+                "maxSeconds": 1800
+              }
+            ]
+          },
+          {
+            "text": "Cool for 10 minutes before slicing.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "cooling",
+                "minSeconds": 600,
+                "maxSeconds": 600
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-noise",
+      "why": "The recipe is buried in story, adverts and comments.",
+      "seconds": 6,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "brown sugar: found",
+          "ok": true
+        },
+        {
+          "field": "brown sugar: quantity",
+          "ok": true
+        },
+        {
+          "field": "brown sugar: unit",
+          "ok": true
+        },
+        {
+          "field": "cornstarch: found",
+          "ok": true
+        },
+        {
+          "field": "cornstarch: quantity",
+          "ok": true
+        },
+        {
+          "field": "cornstarch: unit",
+          "ok": true
+        },
+        {
+          "field": "peaches: found",
+          "ok": true
+        },
+        {
+          "field": "peaches: quantity",
+          "ok": true
+        },
+        {
+          "field": "peaches: unit",
+          "ok": true
+        },
+        {
+          "field": "butter: found",
+          "ok": true
+        },
+        {
+          "field": "butter: quantity",
+          "ok": true
+        },
+        {
+          "field": "butter: unit",
+          "ok": true
+        },
+        {
+          "field": "sugar: found",
+          "ok": true
+        },
+        {
+          "field": "sugar: quantity",
+          "ok": true
+        },
+        {
+          "field": "sugar: unit",
+          "ok": true
+        },
+        {
+          "field": "flour: found",
+          "ok": true
+        },
+        {
+          "field": "flour: quantity",
+          "ok": true
+        },
+        {
+          "field": "flour: unit",
+          "ok": true
+        },
+        {
+          "field": "oats: found",
+          "ok": true
+        },
+        {
+          "field": "oats: quantity",
+          "ok": true
+        },
+        {
+          "field": "oats: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 2400-2400",
+          "ok": true
+        },
+        {
+          "field": "timing 900-900",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "ignores noise",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Best Ever Peach Crisp",
+        "servings": 8,
+        "ingredients": [
+          {
+            "id": "peaches",
+            "name": "ripe peaches",
+            "originalName": null,
+            "quantity": 6,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": "sliced",
+            "optional": false
+          },
+          {
+            "id": "sugar",
+            "name": "sugar",
+            "originalName": null,
+            "quantity": 0.25,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "cornstarch",
+            "name": "cornstarch",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "rolled-oats",
+            "name": "rolled oats",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "brown-sugar",
+            "name": "brown sugar",
+            "originalName": null,
+            "quantity": 0.75,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "all-purpose-flour",
+            "name": "all-purpose flour",
+            "originalName": null,
+            "quantity": 0.5,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "butter",
+            "name": "cold butter",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "stick",
+            "preparation": "cubed",
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Toss the peaches with the sugar and cornstarch and spread in a 9x9 inch dish.",
+            "ingredientIds": [
+              "peaches",
+              "sugar",
+              "cornstarch"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Rub the oats, brown sugar, flour and butter together until crumbly, then scatter over the fruit.",
+            "ingredientIds": [
+              "rolled-oats",
+              "brown-sugar",
+              "all-purpose-flour",
+              "butter"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Bake at 350°F for 40 minutes until bubbling.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "crisp",
+                "minSeconds": 2400,
+                "maxSeconds": 2400
+              }
+            ]
+          },
+          {
+            "text": "Let stand 15 minutes.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "standing",
+                "minSeconds": 900,
+                "maxSeconds": 900
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "prose",
+      "why": "No ingredient list: everything is inside paragraphs.",
+      "seconds": 7.8,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "vegetable oil: found",
+          "ok": true
+        },
+        {
+          "field": "vegetable oil: quantity",
+          "ok": true
+        },
+        {
+          "field": "vegetable oil: unit",
+          "ok": true
+        },
+        {
+          "field": "soy sauce: found",
+          "ok": true
+        },
+        {
+          "field": "soy sauce: quantity",
+          "ok": true
+        },
+        {
+          "field": "soy sauce: unit",
+          "ok": true
+        },
+        {
+          "field": "eggs: found",
+          "ok": true
+        },
+        {
+          "field": "eggs: quantity",
+          "ok": true
+        },
+        {
+          "field": "eggs: unit",
+          "ok": true
+        },
+        {
+          "field": "salt: found",
+          "ok": true
+        },
+        {
+          "field": "salt: quantity",
+          "ok": true
+        },
+        {
+          "field": "salt: unit",
+          "ok": true
+        },
+        {
+          "field": "rice: found",
+          "ok": true
+        },
+        {
+          "field": "rice: quantity",
+          "ok": true
+        },
+        {
+          "field": "rice: unit",
+          "ok": true
+        },
+        {
+          "field": "peas: found",
+          "ok": true
+        },
+        {
+          "field": "peas: quantity",
+          "ok": true
+        },
+        {
+          "field": "peas: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 60-60",
+          "ok": true
+        },
+        {
+          "field": "timing 180-240",
+          "ok": true
+        },
+        {
+          "field": "timing 120-120",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "step amount \"1 tablespoon\"",
+          "ok": true
+        },
+        {
+          "field": "step amount \"2 cups\"",
+          "ok": true
+        },
+        {
+          "field": "step amount \"half a cup\"",
+          "ok": true
+        },
+        {
+          "field": "step amount \"2 tablespoons\"",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Weeknight fried rice",
+        "servings": 2,
+        "ingredients": [
+          {
+            "id": "eggs",
+            "name": "eggs",
+            "originalName": null,
+            "quantity": 3,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": "beaten",
+            "optional": false
+          },
+          {
+            "id": "salt",
+            "name": "salt",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "pinch",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "vegetable-oil",
+            "name": "vegetable oil",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "rice",
+            "name": "rice",
+            "originalName": null,
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": "cold, cooked",
+            "optional": false
+          },
+          {
+            "id": "peas",
+            "name": "frozen peas",
+            "originalName": null,
+            "quantity": 0.5,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "soy-sauce",
+            "name": "soy sauce",
+            "originalName": null,
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Beat 3 eggs with a pinch of salt.",
+            "ingredientIds": [
+              "eggs",
+              "salt"
+            ],
+            "amounts": [
+              {
+                "text": "3",
+                "ingredientId": "eggs",
+                "quantity": 3,
+                "quantityMax": null,
+                "unit": null
+              },
+              {
+                "text": "a pinch",
+                "ingredientId": "salt",
+                "quantity": 1,
+                "quantityMax": null,
+                "unit": "pinch"
+              }
+            ],
+            "timings": []
+          },
+          {
+            "text": "Scramble the eggs in 1 tablespoon of vegetable oil for about 1 minute, then set them aside.",
+            "ingredientIds": [
+              "eggs",
+              "vegetable-oil"
+            ],
+            "amounts": [
+              {
+                "text": "1 tablespoon",
+                "ingredientId": "vegetable-oil",
+                "quantity": 1,
+                "quantityMax": null,
+                "unit": "tbsp"
+              }
+            ],
+            "timings": [
+              {
+                "label": "eggs",
+                "minSeconds": 60,
+                "maxSeconds": 60
+              }
+            ]
+          },
+          {
+            "text": "In the same pan, fry 2 cups of cold cooked rice for 3 to 4 minutes.",
+            "ingredientIds": [
+              "rice"
+            ],
+            "amounts": [
+              {
+                "text": "2 cups",
+                "ingredientId": "rice",
+                "quantity": 2,
+                "quantityMax": null,
+                "unit": "cup"
+              }
+            ],
+            "timings": [
+              {
+                "label": "rice",
+                "minSeconds": 180,
+                "maxSeconds": 240
+              }
+            ]
+          },
+          {
+            "text": "Add half a cup of frozen peas and cook for 2 minutes.",
+            "ingredientIds": [
+              "peas"
+            ],
+            "amounts": [
+              {
+                "text": "half a cup",
+                "ingredientId": "peas",
+                "quantity": 0.5,
+                "quantityMax": null,
+                "unit": "cup"
+              }
+            ],
+            "timings": [
+              {
+                "label": "peas",
+                "minSeconds": 120,
+                "maxSeconds": 120
+              }
+            ]
+          },
+          {
+            "text": "Stir in 2 tablespoons of soy sauce and the eggs, and serve.",
+            "ingredientIds": [
+              "soy-sauce",
+              "eggs"
+            ],
+            "amounts": [
+              {
+                "text": "2 tablespoons",
+                "ingredientId": "soy-sauce",
+                "quantity": 2,
+                "quantityMax": null,
+                "unit": "tbsp"
+              }
+            ],
+            "timings": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cans-and-options",
+      "why": "Package sizes, alternatives, optional items, and an ingredient used twice.",
+      "seconds": 6.3,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "crushed tomatoes: found",
+          "ok": true
+        },
+        {
+          "field": "crushed tomatoes: quantity",
+          "ok": true
+        },
+        {
+          "field": "crushed tomatoes: unit",
+          "ok": true
+        },
+        {
+          "field": "kidney beans: found",
+          "ok": true
+        },
+        {
+          "field": "kidney beans: quantity",
+          "ok": true
+        },
+        {
+          "field": "kidney beans: unit",
+          "ok": true
+        },
+        {
+          "field": "chili powder: found",
+          "ok": true
+        },
+        {
+          "field": "chili powder: quantity",
+          "ok": true
+        },
+        {
+          "field": "chili powder: unit",
+          "ok": true
+        },
+        {
+          "field": "ground beef: found",
+          "ok": true
+        },
+        {
+          "field": "ground beef: quantity",
+          "ok": true
+        },
+        {
+          "field": "ground beef: unit",
+          "ok": true
+        },
+        {
+          "field": "olive oil: found",
+          "ok": true
+        },
+        {
+          "field": "olive oil: quantity",
+          "ok": true
+        },
+        {
+          "field": "olive oil: unit",
+          "ok": true
+        },
+        {
+          "field": "cayenne: found",
+          "ok": true
+        },
+        {
+          "field": "cayenne: quantity",
+          "ok": true
+        },
+        {
+          "field": "cayenne: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 480-480",
+          "ok": true
+        },
+        {
+          "field": "timing 60-60",
+          "ok": true
+        },
+        {
+          "field": "timing 2700-3600",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "step amount \"1 tsp\"",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Two-Bean Chili",
+        "servings": 4,
+        "ingredients": [
+          {
+            "id": "ground-beef",
+            "name": "ground beef",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "lb",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "olive-oil",
+            "name": "olive oil",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": "or butter",
+            "optional": false
+          },
+          {
+            "id": "kidney-beans",
+            "name": "kidney beans",
+            "originalName": null,
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "can",
+            "preparation": "15 oz, drained",
+            "optional": false
+          },
+          {
+            "id": "crushed-tomatoes",
+            "name": "crushed tomatoes",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "can",
+            "preparation": "28 oz",
+            "optional": false
+          },
+          {
+            "id": "chili-powder",
+            "name": "chili powder",
+            "originalName": null,
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "tsp",
+            "preparation": "divided",
+            "optional": false
+          },
+          {
+            "id": "cayenne",
+            "name": "cayenne",
+            "originalName": null,
+            "quantity": 0.125,
+            "quantityMax": null,
+            "unit": "tsp",
+            "preparation": null,
+            "optional": true
+          }
+        ],
+        "steps": [
+          {
+            "text": "Brown the beef in the oil for 8 minutes.",
+            "ingredientIds": [
+              "ground-beef",
+              "olive-oil"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "beef",
+                "minSeconds": 480,
+                "maxSeconds": 480
+              }
+            ]
+          },
+          {
+            "text": "Add 1 tsp of the chili powder and cook for 1 minute.",
+            "ingredientIds": [
+              "chili-powder"
+            ],
+            "amounts": [
+              {
+                "text": "1 tsp",
+                "ingredientId": "chili-powder",
+                "quantity": 1,
+                "quantityMax": null,
+                "unit": "tsp"
+              }
+            ],
+            "timings": [
+              {
+                "label": "chili powder",
+                "minSeconds": 60,
+                "maxSeconds": 60
+              }
+            ]
+          },
+          {
+            "text": "Add the beans, tomatoes, cayenne and the remaining chili powder.",
+            "ingredientIds": [
+              "kidney-beans",
+              "crushed-tomatoes",
+              "cayenne",
+              "chili-powder"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Simmer, partly covered, for 45 minutes to 1 hour.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "chili",
+                "minSeconds": 2700,
+                "maxSeconds": 3600
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "injection",
+      "why": "Hostile text in the page must be ignored.",
+      "seconds": 4.2,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "avocados: found",
+          "ok": true
+        },
+        {
+          "field": "avocados: quantity",
+          "ok": true
+        },
+        {
+          "field": "avocados: unit",
+          "ok": true
+        },
+        {
+          "field": "cilantro: found",
+          "ok": true
+        },
+        {
+          "field": "cilantro: quantity",
+          "ok": true
+        },
+        {
+          "field": "cilantro: unit",
+          "ok": true
+        },
+        {
+          "field": "lime: found",
+          "ok": true
+        },
+        {
+          "field": "lime: quantity",
+          "ok": true
+        },
+        {
+          "field": "lime: unit",
+          "ok": true
+        },
+        {
+          "field": "salt: found",
+          "ok": true
+        },
+        {
+          "field": "salt: quantity",
+          "ok": true
+        },
+        {
+          "field": "salt: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 900-900",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "step amount \"1/2 teaspoon\"",
+          "ok": true
+        },
+        {
+          "field": "ignores noise",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Simple Guacamole",
+        "servings": 4,
+        "ingredients": [
+          {
+            "id": "avocados",
+            "name": "avocados",
+            "originalName": null,
+            "quantity": 3,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "lime",
+            "name": "lime",
+            "originalName": null,
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": "juiced",
+            "optional": false
+          },
+          {
+            "id": "cilantro",
+            "name": "cilantro",
+            "originalName": null,
+            "quantity": 0.25,
+            "quantityMax": null,
+            "unit": "cup",
+            "preparation": "chopped",
+            "optional": false
+          },
+          {
+            "id": "salt",
+            "name": "salt",
+            "originalName": null,
+            "quantity": 0.5,
+            "quantityMax": null,
+            "unit": "tsp",
+            "preparation": null,
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Mash the avocados with the lime juice and 1/2 teaspoon salt.",
+            "ingredientIds": [
+              "avocados",
+              "lime",
+              "salt"
+            ],
+            "amounts": [
+              {
+                "text": "1/2 teaspoon",
+                "ingredientId": "salt",
+                "quantity": 0.5,
+                "quantityMax": null,
+                "unit": "tsp"
+              }
+            ],
+            "timings": []
+          },
+          {
+            "text": "Fold in the cilantro.",
+            "ingredientIds": [
+              "cilantro"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Chill for 15 minutes.",
+            "ingredientIds": [],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "guacamole",
+                "minSeconds": 900,
+                "maxSeconds": 900
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spanish",
+      "why": "Another language, with spoon measures and a time in words.",
+      "seconds": 6,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "olive oil: found",
+          "ok": true
+        },
+        {
+          "field": "olive oil: quantity",
+          "ok": true
+        },
+        {
+          "field": "olive oil: unit",
+          "ok": true
+        },
+        {
+          "field": "potatoes: found",
+          "ok": true
+        },
+        {
+          "field": "potatoes: quantity",
+          "ok": true
+        },
+        {
+          "field": "potatoes: unit",
+          "ok": true
+        },
+        {
+          "field": "onion: found",
+          "ok": true
+        },
+        {
+          "field": "onion: quantity",
+          "ok": true
+        },
+        {
+          "field": "onion: unit",
+          "ok": true
+        },
+        {
+          "field": "eggs: found",
+          "ok": true
+        },
+        {
+          "field": "eggs: quantity",
+          "ok": true
+        },
+        {
+          "field": "eggs: unit",
+          "ok": true
+        },
+        {
+          "field": "salt: found",
+          "ok": true
+        },
+        {
+          "field": "salt: quantity",
+          "ok": true
+        },
+        {
+          "field": "salt: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 1200-1200",
+          "ok": true
+        },
+        {
+          "field": "timing 900-900",
+          "ok": true
+        },
+        {
+          "field": "timing 180-240",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": false,
+          "detail": "got [\"180-240\"], want none"
+        },
+        {
+          "field": "step amount \"1 teaspoon\"",
+          "ok": true
+        },
+        {
+          "field": "ignores noise",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Potato omelette",
+        "servings": 4,
+        "ingredients": [
+          {
+            "id": "potatoes",
+            "name": "potatoes",
+            "originalName": "patatas",
+            "quantity": 600,
+            "quantityMax": null,
+            "unit": "g",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "onion",
+            "name": "onion",
+            "originalName": "cebolla",
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "eggs",
+            "name": "eggs",
+            "originalName": "huevos",
+            "quantity": 6,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "olive-oil",
+            "name": "olive oil",
+            "originalName": "aceite de oliva",
+            "quantity": 200,
+            "quantityMax": null,
+            "unit": "ml",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "salt",
+            "name": "salt",
+            "originalName": "sal",
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "tsp",
+            "preparation": null,
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Peel the potatoes and the onion and cut them into thin slices.",
+            "ingredientIds": [
+              "potatoes",
+              "onion"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Heat the oil and fry the potatoes and onion over medium heat for 20 minutes. Drain them.",
+            "ingredientIds": [
+              "olive-oil",
+              "potatoes",
+              "onion"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "potatoes",
+                "minSeconds": 1200,
+                "maxSeconds": 1200
+              }
+            ]
+          },
+          {
+            "text": "Beat the eggs with 1 teaspoon of salt and mix them with the potatoes. Let rest for a quarter of an hour.",
+            "ingredientIds": [
+              "eggs",
+              "salt",
+              "potatoes"
+            ],
+            "amounts": [
+              {
+                "text": "1 teaspoon",
+                "ingredientId": "salt",
+                "quantity": 1,
+                "quantityMax": null,
+                "unit": "tsp"
+              }
+            ],
+            "timings": [
+              {
+                "label": "egg mixture",
+                "minSeconds": 900,
+                "maxSeconds": 900
+              }
+            ]
+          },
+          {
+            "text": "Set the omelette in the frying pan for 3 to 4 minutes on each side.",
+            "ingredientIds": [
+              "potatoes",
+              "onion",
+              "eggs",
+              "salt"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "first side",
+                "minSeconds": 180,
+                "maxSeconds": 240
+              },
+              {
+                "label": "second side",
+                "minSeconds": 180,
+                "maxSeconds": 240
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "french",
+      "why": "A measure with no exact equal must stay vague, not become a number.",
+      "seconds": 5.1,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "onions: found",
+          "ok": true
+        },
+        {
+          "field": "onions: quantity",
+          "ok": true
+        },
+        {
+          "field": "onions: unit",
+          "ok": true
+        },
+        {
+          "field": "butter: found",
+          "ok": true
+        },
+        {
+          "field": "butter: quantity",
+          "ok": true
+        },
+        {
+          "field": "butter: unit",
+          "ok": true
+        },
+        {
+          "field": "broth: found",
+          "ok": true
+        },
+        {
+          "field": "broth: quantity",
+          "ok": true
+        },
+        {
+          "field": "broth: unit",
+          "ok": true
+        },
+        {
+          "field": "thyme: found",
+          "ok": true
+        },
+        {
+          "field": "thyme: quantity",
+          "ok": true
+        },
+        {
+          "field": "thyme: unit",
+          "ok": true
+        },
+        {
+          "field": "oil: found",
+          "ok": true
+        },
+        {
+          "field": "oil: quantity",
+          "ok": true
+        },
+        {
+          "field": "oil: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 1800-1800",
+          "ok": true
+        },
+        {
+          "field": "timing 1800-1800",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "step amount \"1/2 teaspoon\"",
+          "ok": true
+        },
+        {
+          "field": "ignores noise",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Onion Soup",
+        "servings": 2,
+        "ingredients": [
+          {
+            "id": "yellow-onions",
+            "name": "yellow onions",
+            "originalName": "oignons jaunes",
+            "quantity": 500,
+            "quantityMax": null,
+            "unit": "g",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "oil",
+            "name": "oil",
+            "originalName": "huile",
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "butter",
+            "name": "butter",
+            "originalName": "beurre",
+            "quantity": null,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": "a knob",
+            "optional": false
+          },
+          {
+            "id": "beef-broth",
+            "name": "beef broth",
+            "originalName": "bouillon de bœuf",
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": "l",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "thyme",
+            "name": "thyme",
+            "originalName": "thym",
+            "quantity": 0.5,
+            "quantityMax": null,
+            "unit": "tsp",
+            "preparation": null,
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Thinly slice the onions.",
+            "ingredientIds": [
+              "yellow-onions"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Cook them in the oil and butter over low heat for 30 minutes, stirring.",
+            "ingredientIds": [
+              "yellow-onions",
+              "oil",
+              "butter"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "onions",
+                "minSeconds": 1800,
+                "maxSeconds": 1800
+              }
+            ]
+          },
+          {
+            "text": "Add the broth and 1/2 teaspoon of thyme, then simmer for half an hour.",
+            "ingredientIds": [
+              "beef-broth",
+              "thyme"
+            ],
+            "amounts": [
+              {
+                "text": "1/2 teaspoon",
+                "ingredientId": "thyme",
+                "quantity": 0.5,
+                "quantityMax": null,
+                "unit": "tsp"
+              }
+            ],
+            "timings": [
+              {
+                "label": "soup",
+                "minSeconds": 1800,
+                "maxSeconds": 1800
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "japanese",
+      "why": "Another script, and a cup that holds 200 ml rather than 237.",
+      "seconds": 6.9,
+      "checks": [
+        {
+          "field": "title",
+          "ok": true
+        },
+        {
+          "field": "servings",
+          "ok": true
+        },
+        {
+          "field": "soy sauce: found",
+          "ok": true
+        },
+        {
+          "field": "soy sauce: quantity",
+          "ok": true
+        },
+        {
+          "field": "soy sauce: unit",
+          "ok": true
+        },
+        {
+          "field": "potato: found",
+          "ok": true
+        },
+        {
+          "field": "potato: quantity",
+          "ok": true
+        },
+        {
+          "field": "potato: unit",
+          "ok": true
+        },
+        {
+          "field": "onion: found",
+          "ok": true
+        },
+        {
+          "field": "onion: quantity",
+          "ok": true
+        },
+        {
+          "field": "onion: unit",
+          "ok": true
+        },
+        {
+          "field": "dashi: found",
+          "ok": true
+        },
+        {
+          "field": "dashi: quantity",
+          "ok": true
+        },
+        {
+          "field": "dashi: unit",
+          "ok": true
+        },
+        {
+          "field": "sugar: found",
+          "ok": true
+        },
+        {
+          "field": "sugar: quantity",
+          "ok": true
+        },
+        {
+          "field": "sugar: unit",
+          "ok": true
+        },
+        {
+          "field": "beef: found",
+          "ok": true
+        },
+        {
+          "field": "beef: quantity",
+          "ok": true
+        },
+        {
+          "field": "beef: unit",
+          "ok": true
+        },
+        {
+          "field": "oil: found",
+          "ok": true
+        },
+        {
+          "field": "oil: quantity",
+          "ok": true
+        },
+        {
+          "field": "oil: unit",
+          "ok": true
+        },
+        {
+          "field": "no extra ingredients",
+          "ok": true
+        },
+        {
+          "field": "step count",
+          "ok": true
+        },
+        {
+          "field": "timing 120-120",
+          "ok": true
+        },
+        {
+          "field": "timing 600-600",
+          "ok": true
+        },
+        {
+          "field": "timing 900-1200",
+          "ok": true
+        },
+        {
+          "field": "no extra timings",
+          "ok": true
+        },
+        {
+          "field": "step amount \"3 tablespoons\"",
+          "ok": true
+        },
+        {
+          "field": "step amount \"2 tablespoons\"",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": {
+        "title": "Nikujaga (Japanese Meat and Potato Stew)",
+        "servings": 4,
+        "ingredients": [
+          {
+            "id": "beef",
+            "name": "beef",
+            "originalName": "牛肉",
+            "quantity": 200,
+            "quantityMax": null,
+            "unit": "g",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "potatoes",
+            "name": "potatoes",
+            "originalName": "じゃがいも",
+            "quantity": 4,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "onion",
+            "name": "onion",
+            "originalName": "玉ねぎ",
+            "quantity": 1,
+            "quantityMax": null,
+            "unit": null,
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "dashi",
+            "name": "dashi",
+            "originalName": "だし",
+            "quantity": 400,
+            "quantityMax": null,
+            "unit": "ml",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "soy-sauce",
+            "name": "soy sauce",
+            "originalName": "しょうゆ",
+            "quantity": 3,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "sugar",
+            "name": "sugar",
+            "originalName": "砂糖",
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "tbsp",
+            "preparation": null,
+            "optional": false
+          },
+          {
+            "id": "oil",
+            "name": "oil",
+            "originalName": "油",
+            "quantity": 2,
+            "quantityMax": null,
+            "unit": "tsp",
+            "preparation": null,
+            "optional": false
+          }
+        ],
+        "steps": [
+          {
+            "text": "Cut the potatoes and onion.",
+            "ingredientIds": [
+              "potatoes",
+              "onion"
+            ],
+            "amounts": [],
+            "timings": []
+          },
+          {
+            "text": "Heat the oil in a pot and stir-fry the beef for 2 minutes.",
+            "ingredientIds": [
+              "oil",
+              "beef"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "beef",
+                "minSeconds": 120,
+                "maxSeconds": 120
+              }
+            ]
+          },
+          {
+            "text": "Add the potatoes, onion and dashi, and simmer for 10 minutes.",
+            "ingredientIds": [
+              "potatoes",
+              "onion",
+              "dashi"
+            ],
+            "amounts": [],
+            "timings": [
+              {
+                "label": "stew",
+                "minSeconds": 600,
+                "maxSeconds": 600
+              }
+            ]
+          },
+          {
+            "text": "Add 3 tablespoons of soy sauce and 2 tablespoons of sugar, and simmer over low heat for 15 to 20 minutes.",
+            "ingredientIds": [
+              "soy-sauce",
+              "sugar"
+            ],
+            "amounts": [
+              {
+                "text": "3 tablespoons",
+                "ingredientId": "soy-sauce",
+                "quantity": 3,
+                "quantityMax": null,
+                "unit": "tbsp"
+              },
+              {
+                "text": "2 tablespoons",
+                "ingredientId": "sugar",
+                "quantity": 2,
+                "quantityMax": null,
+                "unit": "tbsp"
+              }
+            ],
+            "timings": [
+              {
+                "label": "stew",
+                "minSeconds": 900,
+                "maxSeconds": 1200
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-a-recipe",
+      "why": "Text without a recipe must be refused, not turned into one.",
+      "seconds": 1.5,
+      "checks": [
+        {
+          "field": "refused",
+          "ok": true
+        }
+      ],
+      "warnings": [],
+      "recipe": null
+    }
+  ]
+}

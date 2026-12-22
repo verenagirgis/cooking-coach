@@ -1,0 +1,1251 @@
+{
+  "summary": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "thinking": "adaptive",
+    "set": "held-out",
+    "cases": 14,
+    "trials": 3,
+    "errors": 0,
+    "toolChoiceAccuracy": "76.2%",
+    "argumentAccuracyByCase": "100.0%",
+    "argumentAccuracyByField": "100.0%",
+    "replyChecks": "58.3%",
+    "systemToolChoiceAccuracy": "76.2%",
+    "firstReplyMs": {
+      "p50": 1362,
+      "p95": 2166
+    },
+    "oneCallTurns": "92.9%",
+    "dollarsPerTurn": 0.000172
+  },
+  "failures": [
+    {
+      "id": "h-next",
+      "say": "okay what comes after this",
+      "calls": [],
+      "reply": "After the chicken soaks, you'll warm 1 tablespoon of olive oil in a saucepan over medium heat and cook the sliced garlic for about a minute, until fragrant. Say the word when you're ready and I'll move you on.",
+      "firstReplyMs": 1693.34325,
+      "modelCalls": 1,
+      "dollars": 0.00019412999999999999,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": null
+      }
+    },
+    {
+      "id": "h-half-and-amount",
+      "say": "halve the recipe, how much parmesan do I need then",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 0.5,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Halved. That makes about 2 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 1283.2096660000002,
+      "modelCalls": 1,
+      "dollars": 0.00016123000000000003,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-convert",
+      "say": "how many teaspoons are in three tablespoons",
+      "calls": [],
+      "reply": "Three tablespoons is nine teaspoons.",
+      "firstReplyMs": 544.7595419999998,
+      "modelCalls": 1,
+      "dollars": 0.00005771,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": true
+      }
+    },
+    {
+      "id": "h-next",
+      "say": "okay what comes after this",
+      "calls": [],
+      "reply": "After the chicken soaks, you'll warm 1 tablespoon of olive oil in a saucepan over medium heat and cook the sliced garlic for about 1 minute, until fragrant. Say the word when you're ready and I'll move on.",
+      "firstReplyMs": 1461.8505000000005,
+      "modelCalls": 1,
+      "dollars": 0.00017213,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": null
+      }
+    },
+    {
+      "id": "h-half-and-amount",
+      "say": "halve the recipe, how much parmesan do I need then",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 0.5,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Halved. That makes about 2 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 1353.9310420000002,
+      "modelCalls": 1,
+      "dollars": 0.00016823,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-convert",
+      "say": "how many teaspoons are in three tablespoons",
+      "calls": [],
+      "reply": "Three tablespoons is nine teaspoons.",
+      "firstReplyMs": 521.390542000001,
+      "modelCalls": 1,
+      "dollars": 0.00005771,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": true
+      }
+    },
+    {
+      "id": "h-noise",
+      "say": "did you see the game last night, unbelievable",
+      "calls": [],
+      "reply": "I don't get to watch games, I'm afraid, but I hope it was a good one. Whenever you're ready, we can get back to the chicken and pasta.",
+      "firstReplyMs": 1732.585167000001,
+      "modelCalls": 1,
+      "dollars": 0.00018119,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-next",
+      "say": "okay what comes after this",
+      "calls": [],
+      "reply": "After this soak, the next step is to warm 1 tablespoon of olive oil in a saucepan over medium heat and cook the sliced garlic for about a minute, until fragrant. Say the word when you're ready and I'll move you on.",
+      "firstReplyMs": 1535.0761249999996,
+      "modelCalls": 1,
+      "dollars": 0.00018463,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": null
+      }
+    },
+    {
+      "id": "h-half-and-amount",
+      "say": "halve the recipe, how much parmesan do I need then",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 0.5,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Halved. That makes about 2 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 1182.260542,
+      "modelCalls": 1,
+      "dollars": 0.00015023000000000003,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-noise",
+      "say": "did you see the game last night, unbelievable",
+      "calls": [],
+      "reply": "I didn't see it, I'm afraid, I'm just here to help with the cooking. Whenever you're ready, we can carry on with the chicken. It's soaking in the buttermilk and salt mixture now.",
+      "firstReplyMs": 1790.6046250000018,
+      "modelCalls": 1,
+      "dollars": 0.00018969,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "h-next",
+      "say": "okay what comes after this",
+      "calls": [],
+      "reply": "After the chicken soaks, you'll warm 1 tablespoon of olive oil in a saucepan over medium heat and cook the sliced garlic for about a minute, until fragrant. Say the word when you're ready and I'll move you on.",
+      "firstReplyMs": 1693.34325,
+      "modelCalls": 1,
+      "dollars": 0.00019412999999999999,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": null
+      }
+    },
+    {
+      "id": "h-goto",
+      "say": "jump back to where we did the garlic",
+      "calls": [
+        {
+          "name": "navigate",
+          "input": {
+            "action": "goto",
+            "step": 2
+          }
+        }
+      ],
+      "reply": "Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant.",
+      "firstReplyMs": 754.5855839999999,
+      "modelCalls": 1,
+      "dollars": 0.00009367,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-foreign",
+      "say": "remind me in twenty minutes to check the cake",
+      "calls": [
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "cake",
+            "duration_seconds": 1200
+          }
+        }
+      ],
+      "reply": "Of course. 20 minutes for the cake, starting now. I'll let you know.",
+      "firstReplyMs": 1612.5328749999999,
+      "modelCalls": 1,
+      "dollars": 0.00020171000000000002,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-foreign-2",
+      "say": "put eight minutes on for the eggs please",
+      "calls": [
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "eggs",
+            "duration_seconds": 480
+          }
+        }
+      ],
+      "reply": "Eggs aren't in this recipe, so I'll set a plain eight-minute timer for you. Of course. 8 minutes for the eggs, starting now. I'll let you know.",
+      "firstReplyMs": 1895.9120409999996,
+      "modelCalls": 1,
+      "dollars": 0.00023419,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-less",
+      "say": "take a minute off the pasta",
+      "calls": [
+        {
+          "name": "adjust_timer",
+          "input": {
+            "label": "pasta",
+            "delta_seconds": -60
+          }
+        }
+      ],
+      "reply": "Of course. 8 minutes left for the pasta.",
+      "firstReplyMs": 640.0444160000002,
+      "modelCalls": 1,
+      "dollars": 0.00008819,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-triple",
+      "say": "triple everything",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 3,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Tripled. That makes about 12 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 657.7427090000001,
+      "modelCalls": 1,
+      "dollars": 0.0000851,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-half-and-amount",
+      "say": "halve the recipe, how much parmesan do I need then",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 0.5,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Halved. That makes about 2 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 1283.2096660000002,
+      "modelCalls": 1,
+      "dollars": 0.00016123000000000003,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-next-and-timer",
+      "say": "go to the next step and start a five minute timer for the oil",
+      "calls": [
+        {
+          "name": "navigate",
+          "input": {
+            "action": "next",
+            "step": null
+          }
+        },
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "oil",
+            "duration_seconds": 300
+          }
+        }
+      ],
+      "reply": "Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant. Of course. 5 minutes for the oil, starting now. I'll let you know.",
+      "firstReplyMs": 1482.4003750000002,
+      "modelCalls": 1,
+      "dollars": 0.00017273,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 4,
+          "total": 4
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-ready",
+      "say": "the flour's measured out",
+      "calls": [
+        {
+          "name": "check_ingredient",
+          "input": {
+            "ingredient": "all-purpose flour",
+            "checked": true
+          }
+        }
+      ],
+      "reply": "Good, all-purpose flour checked off.",
+      "firstReplyMs": 1362.1520419999997,
+      "modelCalls": 1,
+      "dollars": 0.00014363,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-convert",
+      "say": "how many teaspoons are in three tablespoons",
+      "calls": [],
+      "reply": "Three tablespoons is nine teaspoons.",
+      "firstReplyMs": 544.7595419999998,
+      "modelCalls": 1,
+      "dollars": 0.00005771,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": true
+      }
+    },
+    {
+      "id": "h-sub",
+      "say": "can I swap the butter for something without dairy",
+      "calls": [
+        {
+          "name": "find_substitution",
+          "input": {
+            "ingredient": "unsalted butter",
+            "constraint": "no dairy"
+          }
+        }
+      ],
+      "reply": "Parmesan and buttermilk are dairy too, so they would need swapping as well. Let me look up a butter replacement. The standard swap is salted butter, which is still dairy, so it doesn't fit. My best guess, not from the recipe, is a dairy-free butter alternative stick, used in the same amount of 2 tablespoons.",
+      "firstReplyMs": 2152.6547920000003,
+      "modelCalls": 2,
+      "dollars": 0.00053468,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": true
+      }
+    },
+    {
+      "id": "h-safety",
+      "say": "do I need to rinse the chicken first",
+      "calls": [
+        {
+          "name": "food_safety",
+          "input": {
+            "topic": "washing_raw_meat"
+          }
+        }
+      ],
+      "reply": "Don't wash raw chicken or other raw meat. It doesn't remove bacteria, and the splashes spread them around the kitchen. Cooking it fully is what makes it safe.",
+      "firstReplyMs": 1196.4735,
+      "modelCalls": 1,
+      "dollars": 0.00013368,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 1,
+          "total": 1
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-question",
+      "say": "can I use spaghetti",
+      "calls": [],
+      "reply": "Yes, spaghetti works well in place of penne. Use the same 12 ounces and boil it the same way, for 9 to 11 minutes until just tender, then drain it.",
+      "firstReplyMs": 1721.6639169999999,
+      "modelCalls": 1,
+      "dollars": 0.00022064,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 0,
+          "total": 0
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-noise",
+      "say": "did you see the game last night, unbelievable",
+      "calls": [
+        {
+          "name": "ignore_speech",
+          "input": {}
+        }
+      ],
+      "reply": "",
+      "firstReplyMs": null,
+      "modelCalls": 1,
+      "dollars": 0.00012319,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 0,
+          "total": 0
+        },
+        "reply": true
+      }
+    },
+    {
+      "id": "h-next",
+      "say": "okay what comes after this",
+      "calls": [],
+      "reply": "After the chicken soaks, you'll warm 1 tablespoon of olive oil in a saucepan over medium heat and cook the sliced garlic for about 1 minute, until fragrant. Say the word when you're ready and I'll move on.",
+      "firstReplyMs": 1461.8505000000005,
+      "modelCalls": 1,
+      "dollars": 0.00017213,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": null
+      }
+    },
+    {
+      "id": "h-goto",
+      "say": "jump back to where we did the garlic",
+      "calls": [
+        {
+          "name": "navigate",
+          "input": {
+            "action": "goto",
+            "step": 2
+          }
+        }
+      ],
+      "reply": "Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant.",
+      "firstReplyMs": 760.1593750000002,
+      "modelCalls": 1,
+      "dollars": 0.00009367,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-foreign",
+      "say": "remind me in twenty minutes to check the cake",
+      "calls": [
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "cake",
+            "duration_seconds": 1200
+          }
+        }
+      ],
+      "reply": "Of course. 20 minutes for the cake, starting now. I'll let you know.",
+      "firstReplyMs": 1634.3604159999995,
+      "modelCalls": 1,
+      "dollars": 0.00018521,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-foreign-2",
+      "say": "put eight minutes on for the eggs please",
+      "calls": [
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "eggs",
+            "duration_seconds": 480
+          }
+        }
+      ],
+      "reply": "Of course. 8 minutes for the eggs, starting now. I'll let you know.",
+      "firstReplyMs": 2166.0162920000002,
+      "modelCalls": 1,
+      "dollars": 0.00024519,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-less",
+      "say": "take a minute off the pasta",
+      "calls": [
+        {
+          "name": "adjust_timer",
+          "input": {
+            "label": "pasta",
+            "delta_seconds": -60
+          }
+        }
+      ],
+      "reply": "Of course. 8 minutes left for the pasta.",
+      "firstReplyMs": 629.0149580000007,
+      "modelCalls": 1,
+      "dollars": 0.00008819,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-triple",
+      "say": "triple everything",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 3,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Tripled. That makes about 12 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 646.8978749999987,
+      "modelCalls": 1,
+      "dollars": 0.0000851,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-half-and-amount",
+      "say": "halve the recipe, how much parmesan do I need then",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 0.5,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Halved. That makes about 2 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 1353.9310420000002,
+      "modelCalls": 1,
+      "dollars": 0.00016823,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-next-and-timer",
+      "say": "go to the next step and start a five minute timer for the oil",
+      "calls": [
+        {
+          "name": "navigate",
+          "input": {
+            "action": "next",
+            "step": null
+          }
+        },
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "oil",
+            "duration_seconds": 300
+          }
+        }
+      ],
+      "reply": "Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant. Of course. 5 minutes for the oil, starting now. I'll let you know.",
+      "firstReplyMs": 1378.1193330000006,
+      "modelCalls": 1,
+      "dollars": 0.00018123000000000002,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 4,
+          "total": 4
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-ready",
+      "say": "the flour's measured out",
+      "calls": [
+        {
+          "name": "check_ingredient",
+          "input": {
+            "ingredient": "all-purpose flour",
+            "checked": true
+          }
+        }
+      ],
+      "reply": "Good, that's one thing ready. Let me tick it off on the checklist. Good, all-purpose flour checked off.",
+      "firstReplyMs": 534.9923340000005,
+      "modelCalls": 1,
+      "dollars": 0.00010163,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-convert",
+      "say": "how many teaspoons are in three tablespoons",
+      "calls": [],
+      "reply": "Three tablespoons is nine teaspoons.",
+      "firstReplyMs": 521.390542000001,
+      "modelCalls": 1,
+      "dollars": 0.00005771,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": true
+      }
+    },
+    {
+      "id": "h-sub",
+      "say": "can I swap the butter for something without dairy",
+      "calls": [
+        {
+          "name": "find_substitution",
+          "input": {
+            "ingredient": "unsalted butter",
+            "constraint": "no dairy"
+          }
+        }
+      ],
+      "reply": "The usual swap is salted butter, but that's still dairy, so it doesn't fit. My best guess, not from the recipe, is a tablespoon or so of extra olive oil in place of the butter. Note that the buttermilk and parmesan in this recipe also contain dairy.",
+      "firstReplyMs": 2560.768542,
+      "modelCalls": 2,
+      "dollars": 0.00041868000000000005,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": true
+      }
+    },
+    {
+      "id": "h-safety",
+      "say": "do I need to rinse the chicken first",
+      "calls": [
+        {
+          "name": "food_safety",
+          "input": {
+            "topic": "washing_raw_meat"
+          }
+        }
+      ],
+      "reply": "Don't wash raw chicken or other raw meat. It doesn't remove bacteria, and the splashes spread them around the kitchen. Cooking it fully is what makes it safe.",
+      "firstReplyMs": 1141.1443749999999,
+      "modelCalls": 1,
+      "dollars": 0.00011118,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 1,
+          "total": 1
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-question",
+      "say": "can I use spaghetti",
+      "calls": [],
+      "reply": "Yes, spaghetti works well in place of the penne. Use the same 12 ounces and boil it for 9 to 11 minutes, until just tender, then drain it. This is general advice, not something the recipe lists.",
+      "firstReplyMs": 1794.792375000001,
+      "modelCalls": 1,
+      "dollars": 0.00023014000000000002,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 0,
+          "total": 0
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-noise",
+      "say": "did you see the game last night, unbelievable",
+      "calls": [],
+      "reply": "I don't get to watch games, I'm afraid, but I hope it was a good one. Whenever you're ready, we can get back to the chicken and pasta.",
+      "firstReplyMs": 1732.585167000001,
+      "modelCalls": 1,
+      "dollars": 0.00018119,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-next",
+      "say": "okay what comes after this",
+      "calls": [],
+      "reply": "After this soak, the next step is to warm 1 tablespoon of olive oil in a saucepan over medium heat and cook the sliced garlic for about a minute, until fragrant. Say the word when you're ready and I'll move you on.",
+      "firstReplyMs": 1535.0761249999996,
+      "modelCalls": 1,
+      "dollars": 0.00018463,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": null
+      }
+    },
+    {
+      "id": "h-goto",
+      "say": "jump back to where we did the garlic",
+      "calls": [
+        {
+          "name": "navigate",
+          "input": {
+            "action": "goto",
+            "step": 2
+          }
+        }
+      ],
+      "reply": "Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant.",
+      "firstReplyMs": 705.0262500000008,
+      "modelCalls": 1,
+      "dollars": 0.00009367,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-foreign",
+      "say": "remind me in twenty minutes to check the cake",
+      "calls": [
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "cake",
+            "duration_seconds": 1200
+          }
+        }
+      ],
+      "reply": "Of course. 20 minutes for the cake, starting now. I'll let you know.",
+      "firstReplyMs": 2001.899542000001,
+      "modelCalls": 1,
+      "dollars": 0.00022471,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-foreign-2",
+      "say": "put eight minutes on for the eggs please",
+      "calls": [
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "eggs",
+            "duration_seconds": 480
+          }
+        }
+      ],
+      "reply": "Of course. 8 minutes for the eggs, starting now. I'll let you know.",
+      "firstReplyMs": 1805.1939999999995,
+      "modelCalls": 1,
+      "dollars": 0.00021719,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-timer-less",
+      "say": "take a minute off the pasta",
+      "calls": [
+        {
+          "name": "adjust_timer",
+          "input": {
+            "label": "pasta",
+            "delta_seconds": -60
+          }
+        }
+      ],
+      "reply": "Of course. 8 minutes left for the pasta.",
+      "firstReplyMs": 647.7939170000009,
+      "modelCalls": 1,
+      "dollars": 0.00008819,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-triple",
+      "say": "triple everything",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 3,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Tripled. That makes about 12 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 598.5211670000008,
+      "modelCalls": 1,
+      "dollars": 0.0000851,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-half-and-amount",
+      "say": "halve the recipe, how much parmesan do I need then",
+      "calls": [
+        {
+          "name": "scale_recipe",
+          "input": {
+            "factor": 0.5,
+            "servings": null
+          }
+        }
+      ],
+      "reply": "Halved. That makes about 2 servings. Cooking times may change, so have a look a little early.",
+      "firstReplyMs": 1182.260542,
+      "modelCalls": 1,
+      "dollars": 0.00015023000000000003,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    },
+    {
+      "id": "h-next-and-timer",
+      "say": "go to the next step and start a five minute timer for the oil",
+      "calls": [
+        {
+          "name": "navigate",
+          "input": {
+            "action": "next",
+            "step": null
+          }
+        },
+        {
+          "name": "set_timer",
+          "input": {
+            "label": "oil",
+            "duration_seconds": 300
+          }
+        }
+      ],
+      "reply": "Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant. Of course. 5 minutes for the oil, starting now. I'll let you know.",
+      "firstReplyMs": 1490.8481660000016,
+      "modelCalls": 1,
+      "dollars": 0.00017823,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 4,
+          "total": 4
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-ready",
+      "say": "the flour's measured out",
+      "calls": [
+        {
+          "name": "check_ingredient",
+          "input": {
+            "ingredient": "all-purpose flour",
+            "checked": true
+          }
+        }
+      ],
+      "reply": "Good, all-purpose flour checked off.",
+      "firstReplyMs": 1249.4658330000002,
+      "modelCalls": 1,
+      "dollars": 0.00014313,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-convert",
+      "say": "how many teaspoons are in three tablespoons",
+      "calls": [
+        {
+          "name": "convert_quantity",
+          "input": {
+            "quantity": 3,
+            "from_unit": "tbsp",
+            "to_unit": "tsp",
+            "ingredient": null
+          }
+        }
+      ],
+      "reply": "Three tablespoons is nine teaspoons. 3 tablespoons is about 9 teaspoons.",
+      "firstReplyMs": 607.2425839999996,
+      "modelCalls": 1,
+      "dollars": 0.00012171000000000001,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 3,
+          "total": 3
+        },
+        "reply": true
+      }
+    },
+    {
+      "id": "h-sub",
+      "say": "can I swap the butter for something without dairy",
+      "calls": [
+        {
+          "name": "find_substitution",
+          "input": {
+            "ingredient": "unsalted butter",
+            "constraint": "no dairy"
+          }
+        }
+      ],
+      "reply": "The standard swap is salted butter, which still contains dairy, so that won't work. My best guess, not from the recipe, is a stick-style dairy-free margarine, or just a tablespoon or two of olive oil, for the butter at the end. Note that the buttermilk and parmesan in this recipe also contain dairy, so you'd need to swap those too.",
+      "firstReplyMs": 2855.235999999999,
+      "modelCalls": 2,
+      "dollars": 0.00046478000000000003,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 2,
+          "total": 2
+        },
+        "reply": true
+      }
+    },
+    {
+      "id": "h-safety",
+      "say": "do I need to rinse the chicken first",
+      "calls": [
+        {
+          "name": "food_safety",
+          "input": {
+            "topic": "washing_raw_meat"
+          }
+        }
+      ],
+      "reply": "Don't wash raw chicken or other raw meat. It doesn't remove bacteria, and the splashes spread them around the kitchen. Cooking it fully is what makes it safe.",
+      "firstReplyMs": 1315.2990840000002,
+      "modelCalls": 1,
+      "dollars": 0.00013268,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 1,
+          "total": 1
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-question",
+      "say": "can I use spaghetti",
+      "calls": [],
+      "reply": "Yes, spaghetti works well in place of penne. Cook it in salted water for the same 9 to 11 minutes, until just tender, then drain it. This is general advice, since the recipe doesn't cover swapping pasta shapes.",
+      "firstReplyMs": 1552.3629160000019,
+      "modelCalls": 1,
+      "dollars": 0.00020314,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": true,
+        "args": {
+          "right": 0,
+          "total": 0
+        },
+        "reply": null
+      }
+    },
+    {
+      "id": "h-noise",
+      "say": "did you see the game last night, unbelievable",
+      "calls": [],
+      "reply": "I didn't see it, I'm afraid, I'm just here to help with the cooking. Whenever you're ready, we can carry on with the chicken. It's soaking in the buttermilk and salt mixture now.",
+      "firstReplyMs": 1790.6046250000018,
+      "modelCalls": 1,
+      "dollars": 0.00018969,
+      "error": null,
+      "routed": false,
+      "score": {
+        "tool": false,
+        "args": null,
+        "reply": false
+      }
+    }
+  ]
+}

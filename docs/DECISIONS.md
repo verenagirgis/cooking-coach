@@ -84,9 +84,11 @@ One entry per significant choice. "What would change it" matters most: it says w
 
 **Options.** Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6, each at low effort for the coach.
 
-**Choice.** Haiku 5.5 for the coach and Opus 5.6 for parsing, as starting points. **The evals that would confirm this have not been run yet**, because they need an API key. Both models are environment settings.
+**Choice.** Sonnet 5.6 for the coach, Opus 5.6 for parsing. Both are environment settings.
 
-**Why.** The coach mostly picks one tool from thirteen, which should suit the fastest and cheapest model. The parser runs once and its errors last the whole meal, so it gets the stronger one. Both are guesses until measured. The rule for settling it: the cheapest model whose tool-choice accuracy is within a point or two of the best.
+**Why.** The rule was: the cheapest model whose tool-choice accuracy is within a point or two of the best. The first guess was Haiku, and the eval proved it wrong. After prompt fixes Haiku scored 97.4% on the cases that prompted them, which looked close enough. On 14 new phrases it scored 76.2%, against 100% for Sonnet. Without the held-out set we would have shipped the wrong model. Sonnet was also no slower. It costs about $0.0013 per request, so roughly 7 cents for a 50-request meal. The parser runs once and its errors last the whole meal, so it gets the strongest model tested: 250 of 251 fields.
+
+Turning Haiku's thinking off made it faster (0.61 s) but it sometimes spoke its reasoning aloud, which rules it out for voice.
 
 **Tradeoffs.** Two models mean two sets of behaviour to test. Opus 5.6 requires 30-day data retention.
 
@@ -204,7 +206,7 @@ One entry per significant choice. "What would change it" matters most: it says w
 | 2. Hosted voice API | Best | Network round trip | Per character, second key | Text goes to another vendor |
 | 3. Kokoro (82M parameters) on the server | Natural | 0.4 to 1.2 s per sentence, hidden by preparing ahead | Free, 93 MB download | Local |
 
-**Choice.** 3, with 1 as the fallback. The voice is "Heart" at 0.92 speed. The wording changed too: a calm voice reading "Timer set." still sounds like a machine.
+**Choice.** 3, with 1 as the fallback. The voice is "Heart" at 0.85 speed, with the frequencies above about 2.5 kHz turned down so it sounds softer. The wording changed too: a calm voice reading "Timer set." still sounds like a machine.
 
 **Why.** It keeps the one-key setup from D1. The delay is the real cost, and cooking is predictable: after step 2 comes step 3. Preparing likely replies made the voice start in about 4 ms on the fast path.
 
@@ -227,3 +229,41 @@ One entry per significant choice. "What would change it" matters most: it says w
 **Tradeoffs.** "Next... actually, wait" will advance. That is cheap to undo by saying "go back". A late final result must not run the command twice, which needs careful code and has its own tests.
 
 **What would change it.** A recogniser with proper end-of-turn detection.
+
+## D17. Recipes in other languages are translated once, while parsing
+
+**Context.** Many good recipes are not in English.
+
+**Options.** (1) Keep the recipe in its language and let the coach translate each reply. (2) Translate as a separate step, then parse. (3) Translate inside the parsing call.
+
+**Choice.** 3.
+
+**Why.** Everything after parsing (scaling, timers, search, the voice) then works unchanged, and there is one call to check instead of two.
+
+**The hard part is trust.** Our check for invented ingredients looks each name up in the source, and a translated name is never there. So the model must also return the original name, and code checks that it appears word for word. The screen shows it too, which helps when reading a packet.
+
+**Measures are a trap.** A Japanese cup is 200 ml, not 237. A French "noix de beurre" has no exact size, so it stays "a knob" and not an invented number. Both are eval cases.
+
+**Tradeoffs.** Only Spanish, French and Japanese are tested. A fluent mistranslation would pass the checks.
+
+**What would change it.** Coaching in other languages (D18), which would need the recipe in the cook's language.
+
+## D18. Speaking other languages: explored, not built
+
+**What we tested.** Eight Spanish and French commands, typed. Claude understood all eight and chose the right tool each time. So understanding is not the obstacle.
+
+**What stands in the way**
+
+1. **Our own sentences.** Most replies are written by code, in English (D5). Each language needs its own set, reviewed by a speaker, food-safety text above all.
+2. **The voice.** Kokoro has voices for several languages, but the pronunciation package we use contains only English.
+3. **Exact commands.** "Siguiente" is not on the fast path, so it takes the slower route through Claude.
+
+**Options for the voice**
+
+| | Sound | Cost | Work |
+|---|---|---|---|
+| Voices built into the computer or browser | Clear, less warm | Free | Small |
+| Kokoro with a full pronunciation engine | Close to the English voice; quality varies by language | Free | Medium: a larger dependency under GPL-3.0 |
+| Hosted voice service | Best | Per character, second key | Medium, and text goes to another vendor |
+
+**Recommendation.** One language first, with built-in voices, to find out whether people use it. Upgrade the voice after that.

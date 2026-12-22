@@ -10,7 +10,7 @@ export interface CoachConfig {
   thinking: "adaptive" | "disabled";
 }
 export const coachConfig = (): CoachConfig => ({
-  model: process.env.COACH_MODEL || "claude-haiku-5-5",
+  model: process.env.COACH_MODEL || "claude-sonnet-5-6",
   effort: "low",
   thinking: "adaptive",
 });
@@ -49,7 +49,8 @@ How to answer
 Tools
 - The app holds the current step, timers, scale and amounts. Use tools to read or change them. Never claim you did something without calling the tool.
 - Most tools speak their own result to the cook, so write nothing that repeats it.
-- When a request needs several tools, call them all in the same response.
+- Answer every part of a request. When it needs several tools, call them all in the same response, in order: "next, and how much salt is there" is navigate, then get_ingredient_amount.
+- Do only what was asked. Saying an ingredient is ready is not a request to move on or start a timer.
 - When a request mixes a tool with a question no tool covers, write the answer to the question in the same response, before the tool call. You may not get another turn to answer it.
 - If it is unclear what the cook wants, ask one short question instead of guessing.
 - Food safety is the exception to answering from general knowledge: always use food_safety.

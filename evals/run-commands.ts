@@ -1,6 +1,6 @@
 /**
  * Sends every case to the live model through the production turn handler.
- *   npm run eval:commands -- [--model claude-haiku-5-5] [--thinking adaptive|disabled] [--trials 3]
+ *   npm run eval:commands -- [--set main|held-out] [--model claude-sonnet-5-6] [--thinking adaptive|disabled] [--trials 3]
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { route } from "../src/core/router.ts";
@@ -8,16 +8,18 @@ import { sampleRecipe } from "../src/core/sample.ts";
 import { createSession, reduce } from "../src/core/session.ts";
 import { percentile } from "../src/core/stats.ts";
 import { newConversation, runTurn, type CoachConfig } from "../src/server/coach.ts";
-import { EVAL_NOW, commandCases, type CommandCase } from "./commands.ts";
+import { EVAL_NOW, commandCases, heldOutCases, type CommandCase } from "./commands.ts";
 import { scoreCase, type Call } from "./score.ts";
 import { cost, mapLimit, option, pct, requireKey, save } from "./shared.ts";
 
 requireKey();
 const config: CoachConfig = {
-  model: option("model", process.env.COACH_MODEL || "claude-haiku-5-5"),
+  model: option("model", process.env.COACH_MODEL || "claude-sonnet-5-6"),
   effort: option("effort", "low") as CoachConfig["effort"],
   thinking: option("thinking", "adaptive") as CoachConfig["thinking"],
 };
+const set = option("set", "main");
+const cases = set === "held-out" ? heldOutCases : commandCases;
 const trials = Number(option("trials", "3"));
 const client = new Anthropic();
 
@@ -47,9 +49,9 @@ async function runCase(c: CommandCase) {
   return { id: c.id, say: c.say, calls, reply, firstReplyMs, modelCalls, dollars, error, routed: route(c.say, true) !== null, score: scoreCase(c, calls, reply) };
 }
 
-const first = commandCases[0]!;
+const first = cases[0]!;
 await runCase(first); // warms the prompt cache and the connection, and is not scored
-const jobs = Array.from({ length: trials }, () => commandCases).flat();
+const jobs = Array.from({ length: trials }, () => cases).flat();
 const runs = await mapLimit(jobs, 4, runCase);
 
 const count = (pred: (r: (typeof runs)[number]) => boolean, set = runs) => set.filter(pred).length;
@@ -61,7 +63,8 @@ const sum = (pick: (a: { right: number; total: number }) => number) => withArgs.
 
 const summary = {
   ...config,
-  cases: commandCases.length,
+  set,
+  cases: cases.length,
   trials,
   errors: count((r) => r.error !== null),
   toolChoiceAccuracy: pct(count((r) => r.score.tool), runs.length),
@@ -77,4 +80,4 @@ const summary = {
 console.log(summary);
 const failures = runs.filter((r) => r.error || !r.score.tool || !argsRight(r) && r.score.args?.total || r.score.reply === false);
 for (const f of failures) console.log(`\n✗ ${f.id}: "${f.say}"\n  calls: ${JSON.stringify(f.calls)}\n  reply: ${f.reply}${f.error ? `\n  error: ${f.error}` : ""}`);
-save(`commands-${config.model}-${config.thinking}${config.effort === "low" ? "" : `-${config.effort}`}`, { summary, failures, runs });
+save(`${set === "main" ? "commands" : set}-${config.model}-${config.thinking}${config.effort === "low" ? "" : `-${config.effort}`}`, { summary, failures, runs });

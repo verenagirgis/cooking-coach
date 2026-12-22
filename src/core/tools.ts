@@ -99,7 +99,7 @@ export const TOOLS = {
   }),
 
   set_timer: tool({
-    description: "Start a named countdown. If the cook gives no time, use the matching timing from the recipe, preferring the current step. For a range, use the shorter time. If the recipe has no matching time and the cook gave none, do not call this: ask how long.",
+    description: "Start a named countdown for anything the cook names, even if it is not in this recipe. If the cook gives no time, use the matching timing from the recipe, preferring the current step. For a range, use the shorter time. If the recipe has no matching time and the cook gave none, do not call this: ask how long.",
     schema: z.object({
       label: z.string().describe("What is being timed, one or two words, e.g. 'pasta'."),
       duration_seconds: z.number(),
@@ -217,7 +217,7 @@ export const TOOLS = {
   }),
 
   find_substitution: tool({
-    description: "Look up a replacement when the cook lacks, dislikes or can't eat an ingredient.",
+    description: "Look up a replacement when the cook lacks, dislikes or can't eat an ingredient. Look up only the ingredient the cook asked about, once. If others clash with their diet, mention it in a few words.",
     schema: z.object({
       ingredient: z.string(),
       constraint: z.string().nullable().describe("Anything that limits the choice, e.g. 'no dairy' or 'no lemons either'. null if none."),

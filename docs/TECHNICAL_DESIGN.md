@@ -10,7 +10,7 @@ A cook has wet hands and a hot pan. They need the next step, a timer, or a subst
 
 **Goals**
 
-1. Turn pasted text or a recipe URL into a validated, structured recipe.
+1. Turn pasted text or a recipe URL, in English or another language, into a validated, structured recipe.
 2. Let the cook move through steps, run several named timers, scale, convert, and substitute by voice.
 3. Keep every fact the cook relies on (step, time left, scaled amount) in code, not in model memory.
 4. Say when an answer is a guess. Answer food-safety questions conservatively, from vetted text.
@@ -19,7 +19,7 @@ A cook has wet hands and a hot pan. They need the next step, a timer, or a subst
 **Non-goals**
 
 - Accounts, saved recipe libraries, multi-user kitchens.
-- Languages other than English.
+- Listening and speaking in languages other than English (explored in D18).
 - Wake-word detection.
 - Alarms that survive closing the tab.
 - Horizontal scaling. Sessions live in one process's memory (see D3 for what would change).
@@ -95,7 +95,7 @@ sequenceDiagram
 
 ```ts
 Recipe     { title, servings: number|null, ingredients: Ingredient[], steps: Step[] }
-Ingredient { id, name, quantity, quantityMax, unit: Unit|null, preparation, optional }
+Ingredient { id, name, originalName: string|null, quantity, quantityMax, unit: Unit|null, preparation, optional }
 Step       { text, ingredientIds: string[], amounts: Amount[], timings: Timing[] }
 Amount     { text, quantity, quantityMax, unit }     // verbatim substring of Step.text
 Timing     { label, minSeconds, maxSeconds }
@@ -166,24 +166,24 @@ Time left is left out of the state block on purpose. The model must call `get_ti
 
 Measured from the end of speech to the first sound of the reply.
 
-| Stage | Budget: fast path | Budget: model path | Measured: fast path (p50) |
-|---|---|---|---|
-| Recogniser reports the last word | 500 ms | 500 ms | about 550 ms |
-| Deciding the cook has finished | 300 ms | 500 ms, or 1,500 ms if no final result comes | 302 ms |
-| Request, router and tool | 25 ms | 25 ms | 3 ms |
-| Claude, to first speakable sentence | none | 1,000 ms | none |
-| Voice starts | 50 ms | 500 ms | 4 ms |
-| **Total p50** | **~0.9 s** | **~2.5 s** | **0.87 s** (p95 1.23 s) |
+| Stage | Budget: fast path | Budget: model path | Measured: fast path (p50) | Measured: model path (p50) |
+|---|---|---|---|---|
+| Recogniser reports the last word | 500 ms | 500 ms | about 550 ms | about 850 ms |
+| Deciding the cook has finished | 300 ms | 500 ms, or 1,500 ms if no final result comes | about 300 ms | 519 ms |
+| Request, router and tool | 25 ms | 25 ms | 3 ms | included below |
+| Claude, to first speakable sentence | none | 1,000 ms | none | 938 ms |
+| Voice starts | 50 ms | 500 ms | about 5 ms | 154 ms |
+| **Total p50** | **~0.9 s** | **~2.5 s** | **0.91 s** (p95 1.22 s) | **2.44 s** (p95 2.59 s) |
 
-The fast column comes from six phrases on an M4 Pro (`npm run eval:voice`), so its p95 is close to its worst case. The model path has not been measured yet; it needs an API key.
+Each measured column comes from six phrases on an M4 Pro (`npm run eval:voice`), so its p95 is close to its worst case. The rows are separate medians and do not add up exactly.
 
 What the design does about each stage it controls:
 
 - **End of turn.** A known command is acted on when its words have not changed for 300 ms (`src/core/listening.ts`). Waiting for the browser's final result took up to 1.5 s, and once it never came.
 - **Model.** Skipped when the command is exact. The second call is skipped when the tool can answer. Prompts are cached, and the first sentence is spoken while the rest streams.
-- **Voice.** Whole-sentence synthesis takes 0.4 to 1.2 s, so the server prepares the likely replies in advance: this step, the next, the previous, each timer's announcement, then all other steps. Common openers ("Of course.") are always ready and cover the wait for the next sentence.
+- **Voice.** Whole-sentence synthesis takes 0.4 to 1.2 s, so the server prepares the likely replies in advance: this step, the next, the previous, each timer's announcement, then all other steps. Common openers ("Of course.") are always ready and cover the wait for the next sentence. Audio for an interrupted reply is dropped, and preparation waits for live replies. Those two rules cut the model path's p95 from 4.63 s to 2.59 s.
 
-**How it is measured, and its blind spot.** In use, the app's clock starts when the transcript last changed, because the Web Speech API reports no reliable end of speech. That is later than the moment the cook stops talking, so the figure on screen (309 ms p50) flatters the app. The voice eval plays a recording whose end is known and reports the true figure too. Quote the true one. Neither includes the sound card's own delay.
+**How it is measured, and its blind spot.** In use, the app's clock starts when the transcript last changed, because the Web Speech API reports no reliable end of speech. That is later than the moment the cook stops talking, so the figure on screen (0.32 s p50) flatters the app. The voice eval plays a recording whose end is known and reports the true figure too. Quote the true one. Neither includes the sound card's own delay.
 
 ## 9. Failure modes
 
@@ -220,8 +220,8 @@ What the design does about each stage it controls:
 |---|---|---|
 | Unit | Reducer, timers, units, scaling, router, end-of-turn logic, echo filter, spoken text, tools, SSRF guard | `tests/`, CI |
 | Loop | The Claude loop against a scripted fake client: direct replies, error recovery, abort | `tests/`, CI |
-| Command eval | 25+ utterances with expected tool and arguments, on the live model | `evals/`, run by hand |
-| Parsing eval | 5+ recipes with expected fields, on the live model | `evals/`, run by hand |
+| Command eval | 38 utterances, plus 14 held out from tuning, with expected tool and arguments, on the live model | `evals/`, run by hand |
+| Parsing eval | 10 recipes in 4 languages with expected fields, on the live model | `evals/`, run by hand |
 | Voice check | Synthetic speech through a real Chrome | `evals/`, run by hand |
 
 **Metrics.** Tool-choice accuracy: the set of tools called equals the expected set. Argument accuracy: of the cases with the right tools, how many have every expected argument right. Field accuracy: matching fields divided by expected fields.

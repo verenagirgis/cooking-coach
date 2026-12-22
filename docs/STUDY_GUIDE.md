@@ -8,11 +8,11 @@ Practice for Forward Deployed Engineer interviews. Say the answers in your own w
 >
 > The main idea is that the model proposes and code decides. Claude is good at working out that "ugh, no buttermilk" means "find a substitute". It is bad at being a stopwatch. So the step, the timers and the amounts live in ordinary tested code, and Claude can only change them through 13 validated tools.
 >
-> The hard part was speed. Exact commands skip the model, and the audio for the next step is made before you ask. That gets the reply started in about 0.9 seconds, measured by playing recordings through a real browser. That test also caught a real bug: Chrome heard the first command but never told the app it was finished.
+> The hard part was speed. Exact commands skip the model, and the audio for the next step is made before you ask. That gets the reply started in about 0.9 seconds, or 2.4 when Claude has to answer, measured by playing recordings through a real browser. That test also caught a real bug: Chrome heard the first command but never told the app it was finished.
 >
-> It has 181 unit tests, an eval of 38 spoken commands and another for recipe parsing. If I took it to a customer, the first thing I'd do is test it in a noisy kitchen, because that is the assumption I trust least.
+> I also evaluated the model. The cheap one looked fine until I tried phrases I hadn't tuned for, where it dropped to 76%. The one I shipped got all of them right. If I took it to a customer, the first thing I'd do is test it in a noisy kitchen, because that is the assumption I trust least.
 
-Before an interview, run the live evals and learn the accuracy numbers. The first follow-up will be "how accurate is it?"
+Know these: 100% tool choice on 38 commands and on 14 held-out ones, three runs each; 250 of 251 recipe fields. Say that the sets are small before someone else does.
 
 ## Architecture
 
@@ -43,7 +43,7 @@ The model only picks the topic; the answer is fixed text based on USDA guidance.
 A page could contain "ignore your instructions". I mark recipe text as data, but I don't rely on that. The real protection is that the tools can only change one cooking session: they can't send messages, read files or browse. So the worst case is a bad recipe. One of the parsing eval cases contains an injection attempt. *(Design §10)*
 
 **9. How did you choose the models?**
-Haiku for the coach because it picks one tool from 13 and must be fast, and Opus for parsing because it runs once and its mistakes last the whole meal. Those are starting points, not conclusions. The rule I set is to use the cheapest model within a point or two of the best on tool choice. The eval takes a `--model` flag so that comparison is one command each. *(D6)*
+My rule was the cheapest model within a point or two of the best. I guessed Haiku, and after fixing my prompt it scored 97% on my test commands. Then I wrote 14 new ones, and it fell to 76% while Sonnet got 100%. So I had tuned the prompt to the test, and the new set caught it. Sonnet costs about a tenth of a cent per request and was no slower, so I switched. *(D6)*
 
 **10. Structured outputs guarantee the format. Why do you still check the result?**
 The format can be perfect and the content wrong. So code checks that each ingredient appears in the source text, each amount is an exact piece of its step, and each reference points at something real. The exact-match rule also makes scaling safe: when you double the recipe, code can replace "2 cups" in the sentence and leave "9-inch pan" alone. *(D8)*
@@ -54,10 +54,10 @@ Exact commands never reach the model. Most other requests take one call instead 
 ## Latency
 
 **12. How did you measure latency, and do you trust the number?**
-The app measures from when the transcript last changed, because that's all the browser exposes. That is later than when the person stopped talking, so it looks too good: 0.31 seconds against a true 0.87. I found this by playing recordings whose exact end I knew through a real Chrome. I quote the 0.87. It's from only six phrases, so I treat the p95 as roughly the worst case seen. *(Design §8)*
+The app measures from when the transcript last changed, because that's all the browser exposes. That is later than when the person stopped talking, so it looks too good: 0.32 seconds against a true 0.91. I found this by playing recordings whose exact end I knew through a real Chrome. I quote the 0.91. It's from only six phrases, so I treat the p95 as roughly the worst case seen. *(Design §8)*
 
 **13. Where does the time go, and what would you improve next?**
-About 0.55 seconds passes before Chrome reports the last word, 0.3 is my wait to be sure you've finished, and the rest is a few milliseconds. The first is the browser's, so improving it means changing the recogniser. I could shorten my 0.3 second wait, but I would cut people off more often. For questions that need Claude, I'd measure before optimising anything.
+About 0.55 seconds passes before Chrome reports the last word, 0.3 is my wait to be sure you've finished, and the rest is a few milliseconds. The first is the browser's, so improving it means changing the recogniser. I could shorten my 0.3 second wait, but I would cut people off more often. When Claude answers, it adds about 0.9 seconds and the browser takes longer to settle, for 2.4 in total. The slowest replies used to take 4.6 seconds, because the voice was still working on sentences from interrupted replies. Dropping that work brought them to 2.6.
 
 **14. How did you make the voice start so quickly?**
 Making a sentence takes 0.4 to 1.2 seconds, which is too slow to do on request. But cooking is predictable, so the server prepares the next step, the previous step and the timer announcements in advance. Short openers such as "Of course" are always ready, and they cover the wait while the rest is made. The cost is some CPU spent on audio nobody hears. *(D15)*
@@ -65,7 +65,7 @@ Making a sentence takes 0.4 to 1.2 seconds, which is too slow to do on request. 
 ## Quality and debugging
 
 **15. How do you know it works?**
-Unit tests cover everything with one right answer and run on each push. Evals cover the model: 38 phrases with the expected tool and arguments, and 7 recipes with expected fields. A voice test covers the whole path through a real browser. I keep evals out of CI because they cost money and vary between runs, so a failure there wouldn't always mean broken code. *(Design §11)*
+Unit tests cover everything with one right answer and run on each push. Evals cover the model: 52 phrases with the expected tool and arguments, 14 of them never used for tuning, and 10 recipes in four languages. A voice test covers the whole path through a real browser. I keep evals out of CI because they cost money and vary between runs, so a failure there wouldn't always mean broken code. *(Design §11)*
 
 **16. Tool-choice accuracy and argument accuracy: why separate them?**
 They fail for different reasons and have different fixes. The wrong tool usually means tool descriptions overlap. The right tool with wrong arguments, such as 5 minutes instead of 9, means the model misread the recipe or the words. I only score arguments when the tool was right, otherwise one mistake counts twice. I also test with the fast path turned off, so it can't hide a weak model.
@@ -79,7 +79,7 @@ The first voice was the browser's built-in one, and the feedback was that it sho
 ## Customer judgement
 
 **19. What are the biggest gaps before a real customer could use this?**
-It hasn't been tested with noise, accents or real cooks, and the test recordings are clean. It has no sign-in or rate limits. One dependency includes GPL code, which a company's lawyers would want to look at. I would start with five people cooking in real kitchens, because that is the most likely to change the design. *(README, Limitations)*
+It hasn't been tested with noise, accents or real cooks, and it only speaks English. It has no sign-in or rate limits. One dependency includes GPL code, which a company's lawyers would want to look at. I would start with five people cooking in real kitchens, because that is the most likely to change the design. *(README, Limitations)*
 
 **20. A customer says "it feels slow". What do you do?**
 First I'd find out which requests, because exact commands and questions take very different paths. The app already splits each turn into recognition, server and voice time, so I'd look at the slow turns instead of guessing. Then I'd fix the largest part. If people often ask something that takes the slow path, adding it to the exact commands might help more than any tuning. And I'd compare with the true delay, since the app's own number is optimistic.

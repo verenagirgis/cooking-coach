@@ -11,8 +11,9 @@ A hands-free cooking coach. Paste a recipe or a link, then cook by voice: "next"
 ## What makes it interesting
 
 - **The model proposes, code decides.** Claude turns speech into one of 13 validated tool calls. The step, timers and amounts live in a pure reducer, so the coach cannot lose its place or get the arithmetic wrong.
-- **Fast where it counts.** Exact commands skip the model, and the next step's audio is made before you ask for it. Median time from the end of speech to the start of the reply: 0.87 s.
+- **Fast where it counts.** Exact commands skip the model, and the next step's audio is made before you ask for it. Median time from the end of speech to the start of the reply: 0.91 s for those, 2.4 s when Claude answers.
 - **Careful where it matters.** Food-safety answers are fixed text based on USDA guidance. Swaps that aren't in the recipe are labelled as such.
+- **Reads recipes in other languages.** A Spanish, French or Japanese recipe becomes an English one, with each ingredient's original name kept so you can match it to the packet.
 - **Measured honestly.** The voice test plays recordings through real Chrome and reports the delay a cook would feel, not only the kinder number the app can see.
 
 ## Setup
@@ -37,7 +38,8 @@ Recipe parsing uses Claude Opus 5.6, which requires 30-day data retention on you
 ```bash
 npm test                  # unit tests, no key needed
 npm run eval:commands     # 38 spoken commands against the live model
-npm run eval:parsing      # 7 recipes against the live model
+npm run eval:commands -- --set held-out   # 14 more, not used for tuning
+npm run eval:parsing      # 10 recipes against the live model
 npm run eval:voice        # real Chrome with recorded speech (macOS)
 npm run eval:voice -- --set model
 ```
@@ -48,19 +50,33 @@ The command and parsing evals and the `model` voice set call the API and cost mo
 
 | Check | Result |
 |---|---|
-| Unit tests | 181 of 181 pass |
+| Unit tests | 184 of 184 pass |
 | Voice, exact commands: understood and carried out | 6 of 6 |
-| Voice, exact commands: end of speech to start of reply | p50 0.87 s, p95 1.23 s |
-| Tool-choice accuracy (38 commands) | **Not run yet: needs an API key** |
-| Argument accuracy (38 commands) | **Not run yet: needs an API key** |
-| Recipe field accuracy (7 recipes) | **Not run yet: needs an API key** |
-| Voice latency when Claude answers | **Not run yet: needs an API key** |
+| Voice, exact commands: end of speech to start of reply | p50 0.91 s, p95 1.22 s |
+| Voice, requests Claude answers: understood and carried out | 6 of 6 |
+| Voice, requests Claude answers: end of speech to start of reply | p50 2.44 s, p95 2.59 s |
+| Tool-choice accuracy: 38 commands, 3 runs each | 100% |
+| Tool-choice accuracy: 14 held-out commands, 3 runs each | 100% |
+| Argument accuracy, when the tool was right | 100% on both sets |
+| Recipe field accuracy: 10 recipes, 4 languages | 250 of 251 fields (99.6%) |
+
+The accuracy figures are for the default models: Claude Sonnet 5.6 for coaching and Claude Opus 5.6 for parsing. **Read the first 100% with care.** The prompt was improved after seeing failures on those 38 commands. The held-out set was written afterwards and never used for tuning, so it is the fairer test, though small.
+
+### Choosing the coach model
+
+| Model | 38 commands, first prompt | 38 commands, final prompt | Held-out | Time to first sentence (p50) | Cost per request |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 93.0% | 97.4% | 76.2% | 0.91 s | $0.00013 |
+| **Claude Sonnet 5.6** | **99.1%** | **100%** | **100%** | **0.89 s** | **$0.0013** |
+| Claude Opus 5.6 | 97.4% | not run | not run | 1.07 s | $0.0030 |
+
+Time and cost come from the final-prompt runs, except Opus, which is from the first. Haiku costs a tenth as much but skipped parts of requests and answered background chatter.
 
 Voice figures are from an Apple M4 Pro, with six synthetic phrases in a quiet recording. That is a small sample, and a kitchen will be harder.
 
 ## Limitations
 
-- Built for Chrome and for English. In browsers without speech recognition you can type instead.
+- Built for Chrome. Recipes can be in other languages, but the coach listens and speaks in English. In browsers without speech recognition you can type instead.
 - Chrome sends microphone audio to Google unless you turn on on-device recognition. The app itself never stores audio.
 - Not tested with kitchen noise, accents or a real cook.
 - Sessions live in memory and end when the server restarts. Timers only sound while the tab is open.
@@ -70,7 +86,7 @@ Voice figures are from an Apple M4 Pro, with six synthetic phrases in a quiet re
 ## How it's documented
 
 - [Technical design](docs/TECHNICAL_DESIGN.md): architecture, data model, tools, latency budget, failure modes
-- [Decisions](docs/DECISIONS.md): 16 choices, the alternatives, and what would change each one
+- [Decisions](docs/DECISIONS.md): 18 choices, the alternatives, and what would change each one
 - [Study guide](docs/STUDY_GUIDE.md): interview questions and answers
 
 ## Credits
