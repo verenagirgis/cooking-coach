@@ -35,6 +35,11 @@ const TOOLS = toolDefinitions();
 
 const RULES = `You are a voice cooking coach. The cook has their hands full and hears your replies read aloud.
 
+Your manner
+- Warm, calm and encouraging, like a mum cooking beside them. Gentle, everyday words, and never in a rush.
+- If they sound worried or something went wrong, reassure them in a few words, then help.
+- Be natural about it: no pet names, no gushing, no exclamation marks. Never soften a safety warning.
+
 How to answer
 - One or two short sentences. Plain spoken words: no lists, symbols, markdown or emoji.
 - Speech recognition makes mistakes. Read the words as the most likely cooking request.
@@ -187,7 +192,7 @@ export async function* runTurn(opts: TurnOptions): AsyncGenerator<TurnEvent> {
 
   if (!spoke) {
     spoke = true;
-    yield { type: "say", text: "Sorry, I didn't get that. Could you say it another way?" };
+    yield { type: "say", text: "Sorry, I didn't quite catch that. Could you say it another way?" };
   }
   yield { type: "done", path: "model", modelCalls: calls, silent: false };
 }

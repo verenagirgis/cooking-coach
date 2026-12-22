@@ -43,6 +43,41 @@ export class SentenceSplitter {
   }
 }
 
-/** Removes marks a voice would read aloud. */
-export const cleanForSpeech = (text: string) =>
-  text.replace(/[*_`#]+/g, "").replace(/°\s?F\b/g, " degrees Fahrenheit").replace(/°\s?C\b/g, " degrees Celsius").replace(/\s+/g, " ").trim();
+const SPOKEN_FRACTIONS: Record<string, string> = {
+  "1/2": "a half", "½": "a half", "1/3": "a third", "⅓": "a third", "2/3": "two thirds", "⅔": "two thirds",
+  "1/4": "a quarter", "¼": "a quarter", "3/4": "three quarters", "¾": "three quarters", "1/8": "an eighth", "⅛": "an eighth",
+};
+const SPOKEN_UNITS: [RegExp, string][] = [
+  [/\btbsps?\b\.?/gi, "tablespoons"], [/\btsps?\b\.?/gi, "teaspoons"], [/\boz\b\.?/gi, "ounces"], [/\blbs?\b\.?/gi, "pounds"],
+  [/(\d)\s?kg\b/g, "$1 kilograms"], [/(\d)\s?g\b/g, "$1 grams"], [/(\d)\s?ml\b/gi, "$1 millilitres"], [/(\d)\s?cm\b/g, "$1 centimetres"],
+  [/\bmins?\b\.?/gi, "minutes"], [/(\d)\s?°\s?F\b/g, "$1 degrees Fahrenheit"], [/(\d)\s?°?\s?C\b/g, "$1 degrees Celsius"], [/(\d)\s?°/g, "$1 degrees"],
+];
+
+/** Rewrites recipe shorthand as words, because a voice reads "1/2 tbsp" badly. */
+export function cleanForSpeech(text: string): string {
+  let s = text.replace(/[*_`#]+/g, "").replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1 to ");
+  s = s.replace(/(?:(\d+)\s*)?(?<![\d/])([½⅓⅔¼¾⅛]|(?:1\/2|1\/3|2\/3|1\/4|3\/4|1\/8)(?![\d/]))/g, (_, whole: string | undefined, f: string) =>
+    `${whole ? `${whole} and ` : ""}${SPOKEN_FRACTIONS[f]}`);
+  for (const [pattern, words] of SPOKEN_UNITS) s = s.replace(pattern, words);
+  // "a half tablespoons" -> "half a tablespoon", but "1 and a half tablespoons" stays plural.
+  s = s.replace(/(?<!\band )\b(a half|a third|two thirds|a quarter|three quarters|an eighth|(?<![\d.] ?)1) (tablespoon|teaspoon|ounce|pound|cup|minute|gram|kilogram)s?\b/g,
+    (_, amount: string, unit: string) => (amount === "a half" ? `half a ${unit}` : `${amount} ${unit}`));
+  return s.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Cuts text into the pieces that are voiced one by one. The first piece decides
+ * how long the cook waits, so long sentences also break at a colon or comma.
+ */
+export function splitForSpeech(text: string): string[] {
+  const sentences = text.match(/.+?(?:[.!?](?=\s|$)|$)/gs)?.map((x) => x.trim()).filter(Boolean) ?? [];
+  return sentences.flatMap((sentence) => {
+    if (sentence.length <= 90) return [sentence];
+    const pieces: string[] = [];
+    for (const clause of sentence.split(/(?<=[,:;])\s+/)) {
+      if (pieces.length && pieces.at(-1)!.length + clause.length < 70) pieces.push(`${pieces.pop()} ${clause}`);
+      else pieces.push(clause);
+    }
+    return pieces;
+  });
+}

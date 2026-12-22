@@ -2,9 +2,12 @@ import Anthropic from "@anthropic-ai/sdk";
 import express, { type NextFunction, type Request, type Response } from "express";
 import { z } from "zod";
 import { sampleRecipe } from "../core/sample.ts";
-import { createSession, reduce, RuleError, type Action } from "../core/session.ts";
+import { createSession, reduce, RuleError, timerDoneText, type Action, type Session } from "../core/session.ts";
+import { cleanForSpeech } from "../core/speech.ts";
+import { describeStep } from "../core/tools.ts";
 import { newConversation, runTurn, type TurnEvent } from "./coach.ts";
 import { MAX_RECIPE_CHARS, UserError, fetchRecipeText } from "./fetchRecipe.ts";
+import type { Voice } from "./kokoro.ts";
 import { parseRecipe } from "./parseRecipe.ts";
 import { SessionStore } from "./sessions.ts";
 
@@ -13,6 +16,7 @@ const NewSession = z.union([
   z.object({ text: z.string().max(MAX_RECIPE_CHARS) }),
   z.object({ url: z.string().max(2000) }),
 ]);
+const Speech = z.object({ text: z.string().trim().min(1).max(400) });
 const Turn = z.object({ text: z.string().trim().min(1).max(500) });
 /** What the buttons on screen may do. They use the same reducer as the voice tools. */
 const UiAction = z.discriminatedUnion("type", [
@@ -30,7 +34,14 @@ function failureMessage(err: unknown): string {
   return "Something went wrong.";
 }
 
-export function createApp(client: Anthropic) {
+/** What the cook is most likely to hear next, most likely first. */
+function likelyReplies(session: Session): string[] {
+  const at = (action: Action) => describeStep(reduce(session, action));
+  const others = session.recipe.steps.map((_, stepIndex) => at({ type: "goto", stepIndex }));
+  return [describeStep(session), at({ type: "next" }), ...session.timers.map((t) => timerDoneText(t.label)), at({ type: "back" }), ...others].map(cleanForSpeech);
+}
+
+export function createApp(client: Anthropic, voice: Voice | null = null) {
   const app = express();
   const store = new SessionStore();
   app.disable("x-powered-by");
@@ -43,16 +54,27 @@ export function createApp(client: Anthropic) {
     next();
   });
 
+  app.get("/api/voice", (_req, res) => void res.json({ natural: voice !== null }));
+
+  app.post("/api/speech", async (req, res) => {
+    const input = Speech.safeParse(req.body);
+    if (!voice) return void res.status(404).json({ error: "The natural voice isn't installed." });
+    if (!input.success) return void res.status(400).json({ error: "Nothing to say." });
+    res.type("audio/wav").set("cache-control", "no-store").send(await voice.speak(input.data.text));
+  });
+
   app.post("/api/sessions", async (req, res) => {
     const input = NewSession.safeParse(req.body);
     if (!input.success) throw new UserError("Paste a recipe or a link to one. Very long pages need to be cut down to the recipe.");
     if ("sample" in input.data) {
       const session = createSession(sampleRecipe);
+      voice?.prepare(likelyReplies(session));
       return void res.json({ id: store.create(newConversation(session)), session, warnings: [], now: Date.now() });
     }
     const text = "url" in input.data ? await fetchRecipeText(input.data.url) : input.data.text;
     const { recipe, warnings } = await parseRecipe(client, text);
     const session = createSession(recipe);
+    voice?.prepare(likelyReplies(session));
     res.json({ id: store.create(newConversation(session)), session, warnings, now: Date.now() });
   });
 
@@ -72,6 +94,7 @@ export function createApp(client: Anthropic) {
       if (!c.session.recipe.ingredients.some((i) => i.id === ingredientId)) return void res.status(400).json({ error: "Unknown ingredient." });
     }
     c.session = reduce(c.session, action.data as Action);
+    voice?.prepare(likelyReplies(c.session));
     res.json({ session: c.session, now: Date.now() });
   });
 
@@ -92,6 +115,7 @@ export function createApp(client: Anthropic) {
       const either = AbortSignal.any([signal, gone.signal]);
       try {
         for await (const event of runTurn({ client, conversation, text: input.data.text, signal: either })) send(event);
+        voice?.prepare(likelyReplies(conversation.session));
       } catch (err) {
         if (either.aborted) return;
         console.error("turn failed:", err instanceof Error ? err.name : "unknown error");

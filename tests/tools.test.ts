@@ -63,14 +63,14 @@ describe("what the cook hears", () => {
 
 describe("timers", () => {
   it("needs no name when only one is running", () => {
-    expect(say("cancel_timer", { label: null }, withTimers("pasta"))).toBe("The pasta timer is off.");
+    expect(say("cancel_timer", { label: null }, withTimers("pasta"))).toBe("All right, the pasta timer is off.");
     expect(error("cancel_timer", { label: null }, withTimers("pasta", "sauce"))).toContain("Ask which one");
   });
   it("lists the running timers when the name is wrong", () => {
     expect(error("get_timers", { label: "rice" }, withTimers("pasta", "sauce"))).toContain("pasta and sauce");
   });
   it("reports time left", () => {
-    expect(say("get_timers", { label: null }, withTimers("pasta"))).toBe("5 minutes left on the pasta timer.");
+    expect(say("get_timers", { label: null }, withTimers("pasta"))).toBe("Let me see. 5 minutes left for the pasta.");
     expect(say("get_timers", { label: null })).toBe("No timers are running.");
   });
 });
@@ -79,7 +79,7 @@ describe("guardrails", () => {
   it("speaks a standard swap at this recipe's amount and labels it", () => {
     const text = say("find_substitution", { ingredient: "buttermilk", constraint: null })!;
     expect(text).toContain("1 and a half tablespoons of lemon juice");
-    expect(text).toContain("isn't from this recipe");
+    expect(text).toContain("not from this recipe");
   });
   it("tells the model to call it a guess when there is no standard swap", () => {
     const r = call("find_substitution", { ingredient: "eggs", constraint: null });

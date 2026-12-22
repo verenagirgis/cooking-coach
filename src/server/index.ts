@@ -3,10 +3,12 @@ import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import express from "express";
 import { createApp } from "./app.ts";
+import { loadVoice } from "./kokoro.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const port = Number(process.env.PORT) || 5173;
-const app = createApp(new Anthropic());
+const voice = await loadVoice();
+const app = createApp(new Anthropic(), voice);
 
 if (process.argv.includes("--dev")) {
   const { createServer } = await import("vite");
@@ -19,5 +21,6 @@ if (process.argv.includes("--dev")) {
 // Local only by default: there is no login, and every request spends API credit.
 app.listen(port, process.env.HOST || "127.0.0.1", () => {
   console.log(`Cooking Coach: http://localhost:${port}`);
+  console.log(voice ? "Natural voice: on" : "Natural voice: not installed, so the browser's voice is used. Run: npm run voice:install");
   if (!process.env.ANTHROPIC_API_KEY) console.log("ANTHROPIC_API_KEY is not set. Add it to .env (see README).");
 });

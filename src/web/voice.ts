@@ -1,6 +1,7 @@
 /** Speech in and out, using the browser's Web Speech API. The only file that knows about audio. */
 import { isStopCommand } from "../core/router.ts";
-import { isEcho } from "../core/speech.ts";
+import { TurnTaker, type Utterance } from "../core/listening.ts";
+import { isEcho, splitForSpeech } from "../core/speech.ts";
 
 // TypeScript's DOM types do not cover recognition, so this declares the parts used here.
 interface RecognitionResult { readonly isFinal: boolean; readonly 0: { readonly transcript: string } }
@@ -42,7 +43,7 @@ export type ListenState = "off" | "starting" | "on";
 
 interface ListenerEvents {
   /** speechEndedAt: when the words last changed, the nearest thing to end of speech the API gives. */
-  onUtterance(text: string, speechEndedAt: number | null): void;
+  onUtterance(text: string, speechEndedAt: number): void;
   onInterim(text: string): void;
   onState(state: ListenState): void;
   onProblem(message: string): void;
@@ -60,7 +61,8 @@ export class Listener {
   private stream: MediaStream | null = null;
   private wanted = false;
   private failures = 0;
-  private lastInterim = { text: "", at: null as number | null };
+  private turns = new TurnTaker();
+  private timer: ReturnType<typeof setTimeout> | undefined;
 
   private events: ListenerEvents;
   private speaker: Speaker;
@@ -91,6 +93,8 @@ export class Listener {
 
   stop() {
     this.wanted = false;
+    clearTimeout(this.timer);
+    this.turns.reset();
     this.recognition?.abort();
     this.recognition = null;
     // Stopping the tracks is what turns off the browser's recording light.
@@ -117,10 +121,15 @@ export class Listener {
     r.onstart = () => this.events.onState("on");
     r.onresult = (e) => {
       this.failures = 0;
+      const now = performance.now();
+      const unfinished: string[] = [];
       for (let i = e.resultIndex; i < e.results.length; i++) {
-        const result = e.results[i]!;
-        this.handle(result[0].transcript.trim(), result.isFinal);
+        const { isFinal, 0: { transcript } } = e.results[i]!;
+        if (isFinal) this.deliver(this.turns.final(transcript, now));
+        else unfinished.push(transcript); // Chrome splits one phrase into settled and unsettled parts
       }
+      this.showInterim(this.turns.interim(unfinished.join(" "), now));
+      this.waitForQuiet();
     };
     r.onerror = (e) => {
       if (e.error in PROBLEMS) fatal = e.error;
@@ -140,78 +149,140 @@ export class Listener {
     }
   }
 
-  private handle(text: string, isFinal: boolean) {
-    if (!text) return;
-    if (!isFinal) {
-      if (text !== this.lastInterim.text) this.lastInterim = { text, at: performance.now() };
-      if (isStopCommand(text)) this.speaker.cancel(); // act on "stop" without waiting for the final result
-      else if (!isEcho(text, this.speaker.recentText())) this.events.onInterim(text);
-      return;
-    }
-    const endedAt = this.lastInterim.at;
-    this.lastInterim = { text: "", at: null };
+  private deliver(utterance: Utterance | null) {
+    if (!utterance) return;
     this.events.onInterim("");
-    if (!isEcho(text, this.speaker.recentText())) this.events.onUtterance(text, endedAt);
+    if (!isEcho(utterance.text, this.speaker.recentText())) this.events.onUtterance(utterance.text, utterance.endedAt);
+  }
+
+  private showInterim(text: string) {
+    if (isStopCommand(text)) this.speaker.cancel(); // act on "stop" at once
+    this.events.onInterim(text && !isEcho(text, this.speaker.recentText()) ? text : "");
+  }
+
+  private waitForQuiet() {
+    clearTimeout(this.timer);
+    const due = this.turns.deadline();
+    if (due === null) return;
+    this.timer = setTimeout(() => {
+      this.deliver(this.turns.poll(performance.now()));
+      this.waitForQuiet();
+    }, Math.max(0, due - performance.now()) + 1);
   }
 }
 
-/** Queues sentences for speech, and remembers them so the listener can recognise its own echo. */
+interface Piece {
+  text: string;
+  /** The natural voice's audio. Null means use the browser's voice. */
+  audio: Promise<AudioBuffer> | null;
+  onStart?: () => void;
+  spokenUntil: number;
+}
+
+/**
+ * Speaks a queue of short pieces, in the natural voice when the server has it
+ * and the browser's voice otherwise. Remembers what it said, so the listener
+ * can recognise its own echo.
+ */
 export class Speaker {
-  private recent: { text: string; until: number }[] = [];
-  private pending = new Set<SpeechSynthesisUtterance>();
+  private queue: Piece[] = [];
+  private recent: Piece[] = [];
+  private playing = false;
+  private stopCurrent: (() => void) | null = null;
+  private fetches = new AbortController();
+  private natural = false;
   private onSpeaking: (speaking: boolean) => void;
 
   constructor(onSpeaking: (speaking: boolean) => void) {
     this.onSpeaking = onSpeaking;
+    void fetch("/api/voice").then((r) => r.json()).then((v) => { this.natural = v.natural === true; }, () => {});
   }
 
-  /** Browsers only allow speech after a tap, so this runs inside the first one. */
+  /** Browsers only allow sound after a tap, so this runs inside the first one. */
   unlock() {
-    if (!("speechSynthesis" in window)) return;
-    speechSynthesis.getVoices();
-    speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+    void audioContext().resume();
+    if (!this.natural && "speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
   }
 
   say(text: string, onStart?: () => void) {
-    if (!("speechSynthesis" in window) || !text) return;
-    // Short pieces, because Chrome can cut off a long utterance.
-    const pieces = text.match(/.+?(?:[.!?](?=\s|$)|$)/gs)?.map((s) => s.trim()).filter(Boolean) ?? [text];
-    pieces.forEach((piece, i) => {
-      const u = new SpeechSynthesisUtterance(piece);
-      const voice = pickVoice();
-      if (voice) u.voice = voice;
-      u.lang = LANG;
-      const entry = { text: piece, until: Infinity };
+    splitForSpeech(text).forEach((piece, i) => {
+      // Fetching every piece now means the next one is ready when this one ends.
+      const audio = this.natural ? fetchSpeech(piece, this.fetches.signal) : null;
+      audio?.catch(() => {}); // handled when its turn comes
+      const entry: Piece = { text: piece, audio, spokenUntil: Infinity, ...(i === 0 && onStart ? { onStart } : {}) };
+      this.queue.push(entry);
       this.recent.push(entry);
-      const finish = () => {
-        entry.until = performance.now() + 1500; // recognition results arrive late
-        this.pending.delete(u);
-        if (!this.pending.size) this.onSpeaking(false);
-      };
-      u.onstart = () => {
-        this.onSpeaking(true);
-        if (i === 0) onStart?.();
-      };
-      u.onend = finish;
-      u.onerror = finish;
-      this.pending.add(u); // also stops the browser from collecting the utterance before it ends
-      speechSynthesis.speak(u);
     });
+    void this.run();
   }
 
   cancel() {
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    const now = performance.now();
-    for (const r of this.recent) r.until = Math.min(r.until, now + 1500);
-    this.pending.clear();
+    this.fetches.abort();
+    this.fetches = new AbortController();
+    this.queue = [];
+    this.stopCurrent?.();
+    const until = performance.now() + ECHO_TAIL_MS;
+    for (const p of this.recent) p.spokenUntil = Math.min(p.spokenUntil, until);
     this.onSpeaking(false);
   }
 
   recentText(): string {
     const now = performance.now();
-    this.recent = this.recent.filter((r) => r.until > now);
-    return this.recent.map((r) => r.text).join(" ");
+    this.recent = this.recent.filter((p) => p.spokenUntil > now);
+    return this.recent.map((p) => p.text).join(" ");
   }
+
+  private async run() {
+    if (this.playing) return;
+    this.playing = true;
+    for (let piece = this.queue.shift(); piece; piece = this.queue.shift()) {
+      const { audio, text, onStart } = piece;
+      const started = () => { this.onSpeaking(true); onStart?.(); };
+      const signal = this.fetches.signal;
+      const buffer = await audio?.catch(() => null);
+      if (signal.aborted) continue; // cancelled while the audio was loading
+      await (buffer ? this.play(buffer, started) : this.speakWithBrowser(text, started));
+      piece.spokenUntil = Math.min(piece.spokenUntil, performance.now() + ECHO_TAIL_MS);
+    }
+    this.playing = false;
+    this.onSpeaking(false);
+  }
+
+  private play(buffer: AudioBuffer, started: () => void): Promise<void> {
+    return new Promise((resolve) => {
+      const source = audioContext().createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioContext().destination);
+      source.onended = () => resolve();
+      this.stopCurrent = () => source.stop();
+      source.start();
+      started();
+    });
+  }
+
+  private speakWithBrowser(text: string, started: () => void): Promise<void> {
+    if (!("speechSynthesis" in window)) return Promise.resolve();
+    return new Promise((resolve) => {
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = pickVoice();
+      if (voice) u.voice = voice;
+      u.lang = LANG;
+      u.rate = 0.95;
+      u.onstart = started;
+      u.onend = u.onerror = () => resolve();
+      this.stopCurrent = () => speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+  }
+}
+
+/** Recognition results arrive late, so words count as an echo for this long after they were spoken. */
+const ECHO_TAIL_MS = 1500;
+
+async function fetchSpeech(text: string, signal: AbortSignal): Promise<AudioBuffer> {
+  const res = await fetch("/api/speech", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }), signal });
+  if (!res.ok) throw new Error("speech failed");
+  return audioContext().decodeAudioData(await res.arrayBuffer());
 }
 
 /** Prefers a voice on this machine: it starts sooner and sends no text elsewhere. */
@@ -221,10 +292,12 @@ function pickVoice(): SpeechSynthesisVoice | null {
   return local.find((v) => v.default) ?? local.find((v) => /samantha|ava|aria|jenny/i.test(v.name)) ?? local.find((v) => v.lang === LANG) ?? english[0] ?? null;
 }
 
-let audio: AudioContext | null = null;
+let context: AudioContext | null = null;
+const audioContext = () => (context ??= new AudioContext());
+
 /** Three short beeps, easier to notice over a noisy hob than a voice. */
 export function chime() {
-  audio ??= new AudioContext();
+  const audio = audioContext();
   void audio.resume();
   for (let i = 0; i < 3; i++) {
     const at = audio.currentTime + i * 0.28;

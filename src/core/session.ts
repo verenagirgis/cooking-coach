@@ -47,6 +47,9 @@ export function createSession(recipe: Recipe): Session {
 export const secondsLeft = (timer: Timer, now: number) => Math.max(0, Math.ceil((timer.endsAt - now) / 1000));
 export const isDone = (timer: Timer, now: number) => timer.endsAt <= now;
 
+/** Shared, so the server can prepare the audio before the timer ends. */
+export const timerDoneText = (label: string) => `Your ${label} timer is up. Time to have a look.`;
+
 function uniqueLabel(timers: Timer[], label: string): string {
   const taken = new Set(timers.map((t) => t.label));
   let candidate = label;

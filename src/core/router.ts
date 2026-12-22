@@ -15,7 +15,8 @@ const BACK = /^((go )?back( a step| one step| one)?|previous( step| one)?|(go )?
 const REPEAT_STEP = /^(repeat|read|say) (the|this|that|the current) step( again)?$|^read (it|that) again$/;
 const REPEAT_LAST = /^(repeat( that| it)?|say (that|it) again|again|(what|pardon)|what was that|what did you say|one more time)$/;
 const TIME_LEFT = /^(how long( is)?( left)?( on the timers?)?|how much (time|longer)( is)?( left)?( on the timers?)?|time left|how long (have i|do i have) (got )?left|check (the |my )?timers?)$/;
-const GOTO = /^(?:go to |jump to |skip to )?step (?:number )?(\d{1,2})$/;
+const GOTO = /^(?:go to |jump to |skip to )?step (?:number )?(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const STOP = /^(stop|stop talking|be quiet|quiet|shush|shut up|hush|silence|enough|thats enough)$/;
 
 /**
@@ -28,7 +29,7 @@ const STOP = /^(stop|stop talking|be quiet|quiet|shush|shut up|hush|silence|enou
 export function route(text: string, lastWasStep: boolean): RoutedCall | null {
   const s = normalise(text);
   const goto = GOTO.exec(s);
-  if (goto) return { name: "navigate", input: { action: "goto", step: Number(goto[1]) } };
+  if (goto) return { name: "navigate", input: { action: "goto", step: NUMBER_WORDS.includes(goto[1]!) ? NUMBER_WORDS.indexOf(goto[1]!) : Number(goto[1]) } };
   if (NEXT.test(s)) return { name: "navigate", input: { action: "next", step: null } };
   if (BACK.test(s)) return { name: "navigate", input: { action: "back", step: null } };
   if (REPEAT_STEP.test(s) || (lastWasStep && REPEAT_LAST.test(s))) return { name: "navigate", input: { action: "repeat", step: null } };

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isStopCommand } from "../core/router.ts";
-import { isDone, reduce, type Action, type Session } from "../core/session.ts";
+import { isDone, reduce, timerDoneText, type Action, type Session } from "../core/session.ts";
 import { ApiError, act, loadSession, sendTurn, type Loaded } from "./api.ts";
 import { Listener, Speaker, chime, type ListenState } from "./voice.ts";
 
 export interface Line { id: number; who: "cook" | "coach"; text: string; note?: string }
 /** Milliseconds from end of speech to the first spoken word, with the server's share. */
-export interface LatencySample { path: "fast" | "model"; total: number; recognition: number; server: number; synthesis: number }
+export interface LatencySample { path: "fast" | "model"; total: number; recognition: number; server: number; synthesis: number; repliedAt: number }
 
 export function useCoach(id: string, initial: Loaded) {
   const [session, setSession] = useState<Session>(initial.session);
@@ -73,7 +73,7 @@ export function useCoach(id: string, initial: Loaded) {
     let path: LatencySample["path"] | null = null;
     const record = () => {
       if (endedAt === null || !startedAt || !path) return;
-      const sample = { path, total: startedAt - endedAt, recognition: heardAt - endedAt, server: firstSayAt - heardAt, synthesis: startedAt - firstSayAt };
+      const sample = { path, total: startedAt - endedAt, recognition: heardAt - endedAt, server: firstSayAt - heardAt, synthesis: startedAt - firstSayAt, repliedAt: startedAt };
       setSamples((all) => [...all, sample]);
     };
     try {
@@ -123,7 +123,7 @@ export function useCoach(id: string, initial: Loaded) {
         const key = `${t.id}:${t.endsAt}`;
         if (!isDone(t, serverNow) || announced.current.has(key)) continue;
         announced.current.add(key);
-        const text = `The ${t.label} timer is done.`;
+        const text = timerDoneText(t.label);
         chime();
         addLine("coach", text);
         speaker.say(text);

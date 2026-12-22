@@ -1,0 +1,107 @@
+{
+  "summary": {
+    "phrases": 6,
+    "fast": {
+      "turns": 6,
+      "true": {
+        "p50": 866,
+        "p95": 1232
+      },
+      "app": {
+        "p50": 309,
+        "p95": 333
+      },
+      "recognition": {
+        "p50": 302,
+        "p95": 305
+      },
+      "server": {
+        "p50": 3,
+        "p95": 14
+      },
+      "synthesis": {
+        "p50": 4,
+        "p95": 14
+      }
+    },
+    "model": null
+  },
+  "spoken": [
+    "next step",
+    "go back",
+    "repeat that",
+    "how long left",
+    "next step",
+    "go to step five"
+  ],
+  "transcript": [
+    "You Next Step",
+    "Coach Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant.",
+    "You go back",
+    "Coach Step 1 of 6. Mix the buttermilk with 1 teaspoon of the salt, add the chicken, and let it soak for 20 minutes.",
+    "You repeat that",
+    "Coach Step 1 of 6. Mix the buttermilk with 1 teaspoon of the salt, add the chicken, and let it soak for 20 minutes.",
+    "You how long left",
+    "Coach No timers are running.",
+    "You next",
+    "Coach Step 2 of 6. Warm 1 tablespoon of olive oil in a saucepan over medium heat. Cook the garlic for 1 minute, until fragrant.",
+    "You go to step five",
+    "Coach Step 5 of 6. Boil the pasta in salted water for 9 to 11 minutes, until just tender. Drain it."
+  ],
+  "samples": [
+    {
+      "path": "fast",
+      "total": 332.80000001192093,
+      "recognition": 304.80000001192093,
+      "server": 14.199999988079071,
+      "synthesis": 13.800000011920929,
+      "repliedAt": 13760.800000011921,
+      "trueTotal": 1231.824999988079
+    },
+    {
+      "path": "fast",
+      "total": 306.5999999642372,
+      "recognition": 301.69999998807907,
+      "server": 2.099999964237213,
+      "synthesis": 2.800000011920929,
+      "repliedAt": 19056.80000001192,
+      "trueTotal": 866.2416666547433
+    },
+    {
+      "path": "fast",
+      "total": 307.7999999523163,
+      "recognition": 301.5999999642372,
+      "server": 2.199999988079071,
+      "synthesis": 4,
+      "repliedAt": 24865,
+      "trueTotal": 923.3374999761581
+    },
+    {
+      "path": "fast",
+      "total": 308.80000001192093,
+      "recognition": 302.19999998807907,
+      "server": 2.800000011920929,
+      "synthesis": 3.800000011920929,
+      "repliedAt": 30691.200000047684,
+      "trueTotal": 817.5791666905097
+    },
+    {
+      "path": "fast",
+      "total": 314.60000002384186,
+      "recognition": 301.7000000476837,
+      "server": 5.5,
+      "synthesis": 7.399999976158142,
+      "repliedAt": 36193.10000002384,
+      "trueTotal": 569.5416666666642
+    },
+    {
+      "path": "fast",
+      "total": 308.60000002384186,
+      "recognition": 302.19999998807907,
+      "server": 3.800000011920929,
+      "synthesis": 2.600000023841858,
+      "repliedAt": 42957.200000047684,
+      "trueTotal": 1199.3083333571703
+    }
+  ]
+}

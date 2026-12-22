@@ -62,7 +62,7 @@ describe("model path", () => {
     const { client, requests } = fakeClient(tools(use("set_timer", { label: "pasta", duration_seconds: 540 })));
     const r = await turn(client, "set a timer for the pasta");
     expect(requests).toHaveLength(1);
-    expect(r.said).toEqual(["9 minutes on the pasta timer, starting now."]);
+    expect(r.said).toEqual(["Of course. 9 minutes for the pasta, starting now. I'll let you know."]);
     expect(r.conversation.session.timers).toHaveLength(1);
   });
 

@@ -25,7 +25,7 @@ const tool = <S extends z.ZodType>(t: Tool<S>) => t;
 
 export function describeStep(session: Session): string {
   const { recipe, stepIndex, finished } = session;
-  if (finished) return "That was the last step. Enjoy your meal!";
+  if (finished) return "That was the last step. Well done. Now sit down and enjoy it.";
   return `Step ${stepIndex + 1} of ${recipe.steps.length}. ${renderStep(recipe, stepIndex, session, true)}`;
 }
 
@@ -46,7 +46,7 @@ function pickTimer(session: Session, label: string | null): Timer {
 }
 
 const timerStatus = (t: Timer, now: number) =>
-  isDone(t, now) ? `The ${t.label} timer is done.` : `${speakDuration(secondsLeft(t, now))} left on the ${t.label} timer.`;
+  isDone(t, now) ? `The ${t.label} is ready to check.` : `${speakDuration(secondsLeft(t, now))} left for the ${t.label}.`;
 
 function pickIngredients(session: Session, query: string): Ingredient[] {
   const found = findIngredients(session.recipe, query);
@@ -67,7 +67,7 @@ function scaleSentence(session: Session): string {
   const names: Record<number, string> = { 1: "Back to the original amounts", 2: "Doubled", 3: "Tripled", 0.5: "Halved" };
   const lead = names[session.scale] ?? `Scaled to ${Number(session.scale.toFixed(2))} times the recipe`;
   const servings = session.recipe.servings ? ` That makes about ${Number((session.recipe.servings * session.scale).toFixed(1))} servings.` : "";
-  const caution = session.scale === 1 ? "" : " Cooking times may change, so check early.";
+  const caution = session.scale === 1 ? "" : " Cooking times may change, so have a look a little early.";
   return `${lead}.${servings}${caution}`;
 }
 
@@ -107,7 +107,7 @@ export const TOOLS = {
     run({ label, duration_seconds }, session, now) {
       const next = reduce(session, { type: "timer/set", label, seconds: whole(duration_seconds, "The duration"), now });
       const timer = next.timers.at(-1)!;
-      return { session: next, say: `${speakDuration(timer.durationSeconds)} on the ${timer.label} timer, starting now.` };
+      return { session: next, say: `Of course. ${speakDuration(timer.durationSeconds)} for the ${timer.label}, starting now. I'll let you know.` };
     },
   }),
 
@@ -120,7 +120,7 @@ export const TOOLS = {
     run({ label, delta_seconds }, session, now) {
       const { id } = pickTimer(session, label);
       const next = reduce(session, { type: "timer/adjust", id, deltaSeconds: whole(delta_seconds, "The change"), now });
-      return { session: next, say: `OK. ${timerStatus(next.timers.find((t) => t.id === id)!, now)}` };
+      return { session: next, say: `Of course. ${timerStatus(next.timers.find((t) => t.id === id)!, now)}` };
     },
   }),
 
@@ -129,7 +129,7 @@ export const TOOLS = {
     schema: z.object({ label: z.string().nullable().describe("Which timer. null if the cook did not say.") }),
     run({ label }, session) {
       const timer = pickTimer(session, label);
-      return { session: reduce(session, { type: "timer/cancel", id: timer.id }), say: `The ${timer.label} timer is off.` };
+      return { session: reduce(session, { type: "timer/cancel", id: timer.id }), say: `All right, the ${timer.label} timer is off.` };
     },
   }),
 
@@ -139,7 +139,7 @@ export const TOOLS = {
     run({ label }, session, now) {
       if (!session.timers.length) return { session, say: "No timers are running." };
       const timers = label === null ? [...session.timers].sort((a, b) => a.endsAt - b.endsAt) : [pickTimer(session, label)];
-      return { session, say: timers.map((t) => timerStatus(t, now)).join(" ") };
+      return { session, say: `Let me see. ${timers.map((t) => timerStatus(t, now)).join(" ")}` };
     },
   }),
 
@@ -212,7 +212,7 @@ export const TOOLS = {
       const found = pickIngredients(session, ingredient);
       if (found.length > 1) throw new RuleError(`That could be ${speakList(found.map((i) => i.name))}. Ask which one.`);
       const next = reduce(session, { type: "check", ingredientId: found[0]!.id, checked });
-      return { session: next, say: `${found[0]!.name} ${checked ? "checked off" : "unchecked"}.` };
+      return { session: next, say: `Good, ${found[0]!.name} ${checked ? "checked off" : "unchecked"}.` };
     },
   }),
 
@@ -227,7 +227,7 @@ export const TOOLS = {
       const amount = match ? { quantity: match.quantity === null ? null : match.quantity * session.scale, unit: match.unit } : null;
       const swap = findSubstitution(match?.name ?? ingredient, amount);
       if (swap && match && !constraint) {
-        return { session, say: `A standard swap for ${swap.forAmount} of ${match.name}: ${swap.swap}. That isn't from this recipe, so the result may differ a little.` };
+        return { session, say: `Not to worry. Instead of ${swap.forAmount} of ${match.name}, use ${swap.swap}. That's a standard swap, not from this recipe, so it may turn out a little different.` };
       }
       return {
         session,
