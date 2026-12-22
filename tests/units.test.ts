@@ -48,6 +48,7 @@ describe("present", () => {
     expect(formatQuantity(present(q(1, "cup"), 1, "metric", "buttermilk"))).toBe("235 ml");
     expect(formatQuantity(present(q(1, "stick"), 1, "metric", "butter"))).toBe("115 g");
     expect(formatQuantity(present(q(2, "tsp"), 1, "metric", "salt"))).toBe("2 tsp");
+    expect(formatQuantity(present(q(4, "tbsp"), 1, "metric", "unsalted butter"))).toBe("57 g");
   });
   it("converts metric to US", () => {
     expect(formatQuantity(present(q(500, "g"), 1, "us", "beef"))).toBe("1 ⅛ lb");

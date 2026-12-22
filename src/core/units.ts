@@ -127,11 +127,14 @@ export function present(q: Quantity, scale: number, system: UnitSystem, ingredie
   const scaled = mapQ(q, q.unit, (n) => n * scale);
   if (!scaled.unit || system === "original") return scale === 1 ? scaled : tidy(scaled);
   if (system === "metric") {
-    // Spoons are used in metric kitchens too, so they stay.
-    if (["g", "kg", "ml", "l", "tsp", "tbsp"].includes(scaled.unit)) return tidy(scaled);
+    // Spoons are used in metric kitchens too, so small amounts stay in spoons. Tidying
+    // first turns 4 tbsp into 1/4 cup, which is large enough to weigh.
+    const sized = tidy(scaled);
+    const unit = sized.unit!;
+    if (["g", "kg", "ml", "l", "tsp", "tbsp"].includes(unit)) return sized;
     const entry = lookup(ingredient);
-    const asGrams = GRAMS[scaled.unit] || scaled.unit === "stick" || (entry && !entry.liquid);
-    return tidy((asGrams ? convertAll(scaled, "g", ingredient) : convertAll(scaled, "ml", ingredient)) ?? scaled);
+    const asGrams = GRAMS[unit] || unit === "stick" || (entry && !entry.liquid);
+    return tidy((asGrams ? convertAll(sized, "g", ingredient) : convertAll(sized, "ml", ingredient)) ?? sized);
   }
   if (scaled.unit === "g" || scaled.unit === "kg") return tidy(convertAll(scaled, "oz", ingredient)!);
   if (scaled.unit === "ml" || scaled.unit === "l") {
