@@ -30,9 +30,10 @@ A cook has wet hands and a hot pan. They need the next step, a timer, or a subst
 flowchart LR
   subgraph Browser
     MIC[Microphone<br/>echo cancellation] --> STT[SpeechRecognition]
-    STT --> ECHO[Echo filter]
+    STT --> END[End-of-turn logic]
+    END --> ECHO[Echo filter]
     ECHO --> API[API client]
-    API --> TTS[speechSynthesis<br/>sentence queue]
+    API --> TTS[Speaker<br/>sentence queue]
     API --> UI[React UI<br/>step, checklist, timers, transcript]
     CLOCK[Local clock] --> UI
     CLOCK -->|timer done| TTS
@@ -47,7 +48,9 @@ flowchart LR
     REDUCER --> STORE[(In-memory sessions)]
     FETCH[URL fetcher<br/>SSRF guard] --> PARSE[Recipe parser<br/>grounding checks]
     PARSE --> STORE
+    STORE -->|likely replies| VOICE[Kokoro voice<br/>audio cache]
   end
+  TTS <-->|WAV per sentence| VOICE
   API <-->|NDJSON stream| TURN
   LOOP <--> CLAUDE[Claude Messages API]
   PARSE <--> CLAUDE
@@ -55,8 +58,8 @@ flowchart LR
 
 | Folder | Holds | Depends on |
 |---|---|---|
-| `src/core` | Recipe schema, reducer, timers, units, scaling, tools, router, echo filter. Pure functions, no I/O | `zod` only |
-| `src/server` | HTTP, sessions, recipe fetching and parsing, the Claude loop | `core`, Anthropic SDK |
+| `src/core` | Recipe schema, reducer, timers, units, scaling, tools, router, end-of-turn logic, echo filter. Pure functions, no I/O | `zod` only |
+| `src/server` | HTTP, sessions, recipe fetching and parsing, the Claude loop, the voice | `core`, Anthropic SDK, ONNX Runtime |
 | `src/web` | React UI, speech in and out, latency tracker | `core` |
 | `evals` | Labelled cases and runners that call the same code as production | `core`, `server` |
 
@@ -69,8 +72,8 @@ sequenceDiagram
   participant S as Server
   participant M as Claude
   C->>B: "set a timer for the pasta"
-  Note over B: last interim result = speech end
-  B->>S: POST /turn {text}
+  Note over B: words stop changing = speech end
+  B->>S: POST /turns {text}
   alt exact command, e.g. "next"
     S->>S: router → tool → reducer
   else anything else
@@ -83,6 +86,8 @@ sequenceDiagram
     end
   end
   S-->>B: state, then text, sentence by sentence
+  B->>S: POST /speech {sentence}
+  S-->>B: audio, often already made
   B-->>C: speech starts on the first sentence
 ```
 
@@ -142,10 +147,10 @@ The model proposes; code decides. Each tool has a zod schema (the source of trut
 | `get_ingredient_amount` | `ingredient` | yes |
 | `check_ingredient` | `ingredient`, `checked` | yes |
 | `food_safety` | `topic` (enum) | yes |
-| `find_substitution` | `ingredient` | **no** |
+| `find_substitution` | `ingredient`, `constraint: string\|null` | on a table match with no constraint |
 | `ignore_speech` | none | yes, silent |
 
-**Direct tools** return the sentence to speak. When every call in a response is direct and succeeds, the server speaks those sentences and skips the second model call. This saves a round trip, and it means spoken numbers come from code. `find_substitution` returns facts the model must fit to this recipe, so it takes the second call.
+**Direct tools** return the sentence to speak. When every call in a response is direct and succeeds, the server speaks those sentences and skips the second model call. This saves a round trip, and it means spoken numbers come from code. Whether a result is direct is decided per call: `find_substitution` speaks a standard swap itself, but a missing entry or a constraint ("dairy-free") goes back to the model, which must say it is guessing.
 
 **Errors** go back as `is_error` tool results with a hint ("No timer called rice. Running: pasta, sauce"), so the model can correct itself or ask.
 
@@ -159,20 +164,26 @@ Time left is left out of the state block on purpose. The model must call `get_ti
 
 ## 8. Latency budget
 
-Measured from the end of speech to the first audible word of the reply.
+Measured from the end of speech to the first sound of the reply.
 
-| Stage | Budget: fast path | Budget: model path |
-|---|---|---|
-| Recogniser finalises the text | 500 ms | 500 ms |
-| Request reaches the server | 20 ms | 20 ms |
-| Router and tool | 5 ms | 5 ms |
-| Claude, to first speakable sentence | none | 1,000 ms |
-| Speech synthesis starts | 100 ms | 100 ms |
-| **Target p50** | **~0.6 s** | **~1.6 s** |
+| Stage | Budget: fast path | Budget: model path | Measured: fast path (p50) |
+|---|---|---|---|
+| Recogniser reports the last word | 500 ms | 500 ms | about 550 ms |
+| Deciding the cook has finished | 300 ms | 500 ms, or 1,500 ms if no final result comes | 302 ms |
+| Request, router and tool | 25 ms | 25 ms | 3 ms |
+| Claude, to first speakable sentence | none | 1,000 ms | none |
+| Voice starts | 50 ms | 500 ms | 4 ms |
+| **Total p50** | **~0.9 s** | **~2.5 s** | **0.87 s** (p95 1.23 s) |
 
-Two of these stages belong to the browser and cannot be tuned here, so the design works on the third: skip the model when the command is exact, skip the second model call when the tool can answer, keep prompts cached, and speak the first sentence while the rest streams.
+The fast column comes from six phrases on an M4 Pro (`npm run eval:voice`), so its p95 is close to its worst case. The model path has not been measured yet; it needs an API key.
 
-**How it is measured.** The Web Speech API gives no reliable end-of-speech time in continuous mode, so the browser uses the time of the last interim result that changed the text. The clock stops at the `start` event of the first utterance. The UI shows p50 and p95, split by path. `npm run eval:commands` reports the server's share separately.
+What the design does about each stage it controls:
+
+- **End of turn.** A known command is acted on when its words have not changed for 300 ms (`src/core/listening.ts`). Waiting for the browser's final result took up to 1.5 s, and once it never came.
+- **Model.** Skipped when the command is exact. The second call is skipped when the tool can answer. Prompts are cached, and the first sentence is spoken while the rest streams.
+- **Voice.** Whole-sentence synthesis takes 0.4 to 1.2 s, so the server prepares the likely replies in advance: this step, the next, the previous, each timer's announcement, then all other steps. Common openers ("Of course.") are always ready and cover the wait for the next sentence.
+
+**How it is measured, and its blind spot.** In use, the app's clock starts when the transcript last changed, because the Web Speech API reports no reliable end of speech. That is later than the moment the cook stops talking, so the figure on screen (309 ms p50) flatters the app. The voice eval plays a recording whose end is known and reports the true figure too. Quote the true one. Neither includes the sound card's own delay.
 
 ## 9. Failure modes
 
@@ -181,6 +192,8 @@ Two of these stages belong to the browser and cannot be tuned here, so the desig
 | Browser lacks speech recognition | The UI says so; typed commands still work, replies are still spoken |
 | Microphone blocked | Clear message with the fix; typing works |
 | Recogniser stops (Chrome ends sessions on its own) | Restarted while listening is on, with backoff |
+| The browser never finalises a phrase | The end-of-turn logic acts anyway, and ignores a late duplicate |
+| The natural voice is missing or fails | Each sentence falls back to the browser's voice |
 | The app hears its own voice | Echo cancellation, then a text filter that drops transcripts matching what is being spoken |
 | The cook interrupts | Speech stops, the running request is aborted, the new turn starts |
 | Claude times out or errors | A spoken apology; step commands and timers still work, because the fast path does not use Claude |
@@ -193,6 +206,7 @@ Two of these stages belong to the browser and cannot be tuned here, so the desig
 
 - **Microphone.** Opened by a click, closed by a click or on leaving the page. The app never records, stores or uploads audio itself.
 - **Where audio goes.** Chrome's recogniser sends audio to Google by default. The UI says this and offers on-device recognition where the browser supports it.
+- **The coach's voice.** Made on the server's own machine. No text goes to a speech vendor. The model files are pinned to one revision and checked by SHA-256.
 - **What reaches Anthropic.** Recipe text and transcribed words. Claude Opus 5.6, used for parsing, requires 30-day retention.
 - **API key.** Read from the environment on the server. Never sent to the browser.
 - **URL fetching (SSRF).** Only http and https on default ports. Every resolved address must be public, checked inside the connection's own DNS lookup so a second lookup cannot return a different answer. Redirects are re-checked. Time and size are capped.
@@ -204,7 +218,7 @@ Two of these stages belong to the browser and cannot be tuned here, so the desig
 
 | Layer | What | Where |
 |---|---|---|
-| Unit | Reducer, timers, units, scaling, router, echo filter, tools, SSRF guard | `tests/`, CI |
+| Unit | Reducer, timers, units, scaling, router, end-of-turn logic, echo filter, spoken text, tools, SSRF guard | `tests/`, CI |
 | Loop | The Claude loop against a scripted fake client: direct replies, error recovery, abort | `tests/`, CI |
 | Command eval | 25+ utterances with expected tool and arguments, on the live model | `evals/`, run by hand |
 | Parsing eval | 5+ recipes with expected fields, on the live model | `evals/`, run by hand |

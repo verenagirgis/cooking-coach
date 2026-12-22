@@ -14,11 +14,11 @@ One entry per significant choice. "What would change it" matters most: it says w
 | B. Realtime speech-to-speech API (another vendor) | Lowest: one model, handles interruption | Highest: billed for audio both ways | Strong, hears tone; harder to log and test | Any browser with WebRTC |
 | C. Hosted streaming recognition and voices, Claude between | Low to medium | Per minute and per character | Best for noise and custom words | Any browser with a microphone |
 
-**Choice.** A.
+**Choice.** A for recognition. Speaking began the same way and later moved to a local model (D15).
 
 **Why.** It needs one key and no second vendor, so anyone can clone and run it. It also gives text at the boundary, and text is what makes the rest testable: the same utterance strings drive the evals, the unit tests and the typed fallback.
 
-**Tradeoffs.** Recognition quality and end-of-speech timing are out of our hands. Voices vary by machine. Chrome sends audio to Google unless on-device mode is on.
+**Tradeoffs.** Recognition quality is out of our hands, and end-of-speech timing partly so (D16). Chrome sends audio to Google unless on-device mode is on.
 
 **What would change it.** Real kitchen use. If noise hurts recognition, move to C: only `src/web/voice.ts` changes. If natural interruption mattered more than testability, B.
 
@@ -84,9 +84,11 @@ One entry per significant choice. "What would change it" matters most: it says w
 
 **Options.** Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6, each at low effort for the coach.
 
-**Choice.** See the results in the README. Both models are environment settings.
+**Choice.** Haiku 5.5 for the coach and Opus 5.6 for parsing, as starting points. **The evals that would confirm this have not been run yet**, because they need an API key. Both models are environment settings.
 
-**Why.** Model choice is an empirical question once an eval exists.
+**Why.** The coach mostly picks one tool from thirteen, which should suit the fastest and cheapest model. The parser runs once and its errors last the whole meal, so it gets the stronger one. Both are guesses until measured. The rule for settling it: the cheapest model whose tool-choice accuracy is within a point or two of the best.
+
+**Tradeoffs.** Two models mean two sets of behaviour to test. Opus 5.6 requires 30-day data retention.
 
 **What would change it.** A new model, or a new eval result.
 
@@ -189,3 +191,39 @@ One entry per significant choice. "What would change it" matters most: it says w
 **Tradeoffs.** A cook who repeats the app's exact words while it speaks may be ignored. A short exact command is let through.
 
 **What would change it.** Field data on false triggers.
+
+## D15. The coach's voice: a small open model on the server
+
+**Context.** The first version used the browser's built-in voice. On first hearing, the feedback was that it should be soothing and natural. Built-in voices depend on what each machine has installed, and this one only had the robotic set.
+
+**Options**
+
+| | Sound | Delay | Cost | Privacy |
+|---|---|---|---|---|
+| 1. Browser voice, slowed down | Robotic | Lowest | Free | Local |
+| 2. Hosted voice API | Best | Network round trip | Per character, second key | Text goes to another vendor |
+| 3. Kokoro (82M parameters) on the server | Natural | 0.4 to 1.2 s per sentence, hidden by preparing ahead | Free, 93 MB download | Local |
+
+**Choice.** 3, with 1 as the fallback. The voice is "Heart" at 0.92 speed. The wording changed too: a calm voice reading "Timer set." still sounds like a machine.
+
+**Why.** It keeps the one-key setup from D1. The delay is the real cost, and cooking is predictable: after step 2 comes step 3. Preparing likely replies made the voice start in about 4 ms on the fast path.
+
+**What we learned.** The convenient wrapper (`kokoro-js`) pins an old inference engine that took longer to make a sentence than to say it, and brought in packages with known vulnerabilities. Calling the model directly on a current ONNX Runtime was about three times faster and cleared the audit, for about 140 lines of code.
+
+**Tradeoffs.** A separate install step, CPU use on the server, and an uncached sentence still waits. Pronunciation comes from the `phonemizer` package, which bundles espeak-ng. espeak-ng is GPL-3.0, so check the licence before shipping this in a closed-source product.
+
+**What would change it.** Many cooks per server (synthesis would need a GPU or a hosted API), or a licence review that rules out espeak-ng.
+
+## D16. We decide when the cook has finished, not the browser
+
+**Context.** The first version waited for the recogniser's "final" result. The voice eval showed the first phrase being missed in every run. The log showed Chrome had heard "next step" correctly and never sent the final result. Final results that did come were up to 1.5 s late.
+
+**Options.** (1) Wait for final. (2) Act when any text is quiet for a short time. (3) Short wait for exact commands, long wait for everything else.
+
+**Choice.** 3: 300 ms for a known command, 1,500 ms otherwise, or the final result if it comes first.
+
+**Why.** A known command is complete by definition, so waiting adds nothing. An open question may only be a pause: "I don't have... buttermilk." Phrases that are commands but often begin questions, such as "how long", get the long wait.
+
+**Tradeoffs.** "Next... actually, wait" will advance. That is cheap to undo by saying "go back". A late final result must not run the command twice, which needs careful code and has its own tests.
+
+**What would change it.** A recogniser with proper end-of-turn detection.
