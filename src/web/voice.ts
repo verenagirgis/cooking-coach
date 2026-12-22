@@ -46,15 +46,21 @@ interface ListenerEvents {
   onUtterance(text: string, speechEndedAt: number): void;
   onInterim(text: string): void;
   onState(state: ListenState): void;
-  onProblem(message: string): void;
+  /** null clears an earlier message. */
+  onProblem(message: string | null): void;
 }
 
 const PROBLEMS: Record<string, string> = {
   "not-allowed": "The microphone is blocked. Allow it in the browser's site settings, then turn listening on again.",
   "service-not-allowed": "Speech recognition isn't allowed here. Turn off on-device recognition, or type instead.",
   "audio-capture": "No microphone was found.",
+  "no-start": "The microphone opened, but speech recognition didn't start. Use Google Chrome (Brave turns this feature off), check your internet connection, then turn listening on again.",
   "language-not-supported": "On-device recognition isn't ready for English. Turn it off and try again.",
 };
+
+const WAITING_FOR_MIC = "Still waiting for the microphone. Look for a question near the address bar, or from your computer, and choose Allow. If there isn't one, allow this browser in System Settings, Privacy & Security, Microphone. Wireless earbuds can also cause this, so try another microphone.";
+/** Long enough for a healthy start, short enough that nobody thinks the app is broken. */
+const SLOW_START_MS = 5000;
 
 export class Listener {
   private recognition: Recognition | null = null;
@@ -63,6 +69,8 @@ export class Listener {
   private failures = 0;
   private turns = new TurnTaker();
   private timer: ReturnType<typeof setTimeout> | undefined;
+  private startTimer: ReturnType<typeof setTimeout> | undefined;
+  private started = false;
 
   private events: ListenerEvents;
   private speaker: Speaker;
@@ -76,7 +84,10 @@ export class Listener {
     if (!SpeechRecognition || this.wanted) return;
     this.wanted = true;
     this.failures = 0;
+    this.started = false;
     this.events.onState("starting");
+    this.events.onProblem(null);
+    this.startTimer = setTimeout(() => this.events.onProblem(WAITING_FOR_MIC), SLOW_START_MS);
     try {
       // Opening the microphone here, rather than letting the recogniser do it, is what gives us echo cancellation.
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
@@ -87,6 +98,8 @@ export class Listener {
       const name = err instanceof DOMException ? err.name : "";
       return this.fail({ NotAllowedError: "not-allowed", NotFoundError: "audio-capture" }[name] ?? "language-not-supported");
     }
+    clearTimeout(this.startTimer);
+    this.events.onProblem(null);
     if (!this.wanted) return this.stop(); // turned off while the permission prompt was open
     this.listen(onDevice);
   }
@@ -94,6 +107,7 @@ export class Listener {
   stop() {
     this.wanted = false;
     clearTimeout(this.timer);
+    clearTimeout(this.startTimer);
     this.turns.reset();
     this.recognition?.abort();
     this.recognition = null;
@@ -109,7 +123,8 @@ export class Listener {
     this.events.onProblem(PROBLEMS[code] ?? "Listening stopped because of a problem. Turn it on again, or type instead.");
   }
 
-  private listen(onDevice: boolean) {
+  /** `ownMic` lets the recogniser open the microphone itself, for when it won't start on ours. */
+  private listen(onDevice: boolean, ownMic = false) {
     const r = new SpeechRecognition!();
     this.recognition = r;
     r.lang = LANG;
@@ -118,7 +133,20 @@ export class Listener {
     if (onDevice) r.processLocally = true;
     let fatal: string | null = null;
 
-    r.onstart = () => this.events.onState("on");
+    if (!this.started) {
+      this.startTimer = setTimeout(() => {
+        if (this.recognition !== r) return;
+        if (ownMic) return this.fail("no-start");
+        this.recognition = null;
+        r.abort();
+        this.listen(onDevice, true);
+      }, SLOW_START_MS);
+    }
+    r.onstart = () => {
+      clearTimeout(this.startTimer);
+      this.started = true;
+      this.events.onState("on");
+    };
     r.onresult = (e) => {
       this.failures = 0;
       const now = performance.now();
@@ -138,12 +166,13 @@ export class Listener {
     };
     r.onend = () => {
       if (this.recognition !== r || !this.wanted) return;
-      if (fatal || this.failures > 5) return this.fail(fatal ?? "network");
+      if (fatal || this.failures > 5) return this.fail(fatal ?? "no-start");
       // Browsers end a session after a while, even a continuous one.
-      setTimeout(() => { if (this.wanted && this.recognition === r) this.listen(onDevice); }, this.failures ? 500 * 2 ** this.failures : 50);
+      setTimeout(() => { if (this.wanted && this.recognition === r) this.listen(onDevice, ownMic); }, this.failures ? 500 * 2 ** this.failures : 50);
     };
     try {
-      r.start(this.stream!.getAudioTracks()[0]);
+      if (ownMic) r.start();
+      else r.start(this.stream!.getAudioTracks()[0]);
     } catch {
       this.fail("");
     }
