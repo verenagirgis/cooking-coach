@@ -60,7 +60,13 @@ export function createApp(client: Anthropic, voice: Voice | null = null) {
     const input = Speech.safeParse(req.body);
     if (!voice) return void res.status(404).json({ error: "The natural voice isn't installed." });
     if (!input.success) return void res.status(400).json({ error: "Nothing to say." });
-    res.type("audio/wav").set("cache-control", "no-store").send(await voice.speak(input.data.text));
+    const gone = new AbortController();
+    res.on("close", () => gone.abort());
+    const audio = await voice.speak(input.data.text, gone.signal).catch((err: unknown) => {
+      if (gone.signal.aborted) return null;
+      throw err;
+    });
+    if (audio) res.type("audio/wav").set("cache-control", "no-store").send(audio);
   });
 
   app.post("/api/sessions", async (req, res) => {

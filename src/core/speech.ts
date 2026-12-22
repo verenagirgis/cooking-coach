@@ -71,11 +71,13 @@ export function cleanForSpeech(text: string): string {
  */
 export function splitForSpeech(text: string): string[] {
   const sentences = text.match(/.+?(?:[.!?](?=\s|$)|$)/gs)?.map((x) => x.trim()).filter(Boolean) ?? [];
-  return sentences.flatMap((sentence) => {
-    if (sentence.length <= 90) return [sentence];
+  return sentences.flatMap((sentence, i) => {
+    // The very first piece may be shorter, because the cook is waiting for it.
+    if (sentence.length <= (i === 0 ? 60 : 90)) return [sentence];
     const pieces: string[] = [];
     for (const clause of sentence.split(/(?<=[,:;])\s+/)) {
-      if (pieces.length && pieces.at(-1)!.length + clause.length < 70) pieces.push(`${pieces.pop()} ${clause}`);
+      const limit = i === 0 && pieces.length === 1 && pieces[0]!.length >= 20 ? 0 : 70;
+      if (pieces.length && pieces.at(-1)!.length + clause.length < limit) pieces.push(`${pieces.pop()} ${clause}`);
       else pieces.push(clause);
     }
     return pieces;

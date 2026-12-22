@@ -13,14 +13,19 @@ export const VOICE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url
 const FILES = { model: "model_quantized.onnx", tokenizer: "tokenizer.json", voice: "af_heart.bin" };
 const SAMPLE_RATE = 24_000;
 /** A little slower than normal, which sounds calmer and is easier to follow over a noisy hob. */
-const SPEED = 0.92;
+const SPEED = 0.85;
+/** How much of the sharp upper range to keep. Less sounds softer; too little sounds muffled. */
+const BRIGHTNESS = 0.55;
+/** A moment for the browser to ask for the reply itself before background work takes the processor. */
+const PREPARE_DELAY_MS = 400;
 const STYLE_SIZE = 256;
 const MAX_TOKENS = 509;
 const CACHE_LIMIT = 200;
 const OPENERS = ["Of course.", "Not to worry.", "Let me see.", "No timers are running."];
 
 export interface Voice {
-  speak(text: string): Promise<Buffer>;
+  /** Rejects without doing the work if `signal` is aborted before its turn comes. */
+  speak(text: string, signal?: AbortSignal): Promise<Buffer>;
   /** Makes audio ahead of time, in the background, so it can start at once when needed. */
   prepare(texts: string[]): void;
 }
@@ -50,7 +55,7 @@ export async function loadVoice(dir = VOICE_DIR): Promise<Voice | null> {
       style: new Tensor("float32", styles.slice(at, at + STYLE_SIZE), [1, STYLE_SIZE]),
       speed: new Tensor("float32", [SPEED], [1]),
     });
-    return toWav(trimSilence(output[model.outputNames[0]!]!.data as Float32Array));
+    return toWav(soften(trimSilence(output[model.outputNames[0]!]!.data as Float32Array)));
   }
 
   const cache = new Map<string, Promise<Buffer>>();
@@ -70,8 +75,12 @@ export async function loadVoice(dir = VOICE_DIR): Promise<Voice | null> {
 
   // Two pieces at once would slow each other down, and the first one is what the cook is waiting for.
   let lastLive: Promise<unknown> = Promise.resolve();
-  const inOrder = (text: string) => {
-    const audio = lastLive.then(() => make(text));
+  const inOrder = (text: string, signal?: AbortSignal) => {
+    if (cache.has(text)) return make(text);
+    const audio = lastLive.then(() => {
+      signal?.throwIfAborted(); // the cook interrupted, so nobody will hear this
+      return make(text);
+    });
     lastLive = audio.catch(() => {});
     return audio;
   };
@@ -79,6 +88,7 @@ export async function loadVoice(dir = VOICE_DIR): Promise<Voice | null> {
   let live = 0;
   let queue: string[] = [];
   let preparing = false;
+  let delay: ReturnType<typeof setTimeout> | undefined;
   const work = async () => {
     if (preparing) return;
     preparing = true;
@@ -91,10 +101,10 @@ export async function loadVoice(dir = VOICE_DIR): Promise<Voice | null> {
   // This also gets the slow first run out of the way before anyone is waiting.
   for (const opener of OPENERS) await make(opener);
   return {
-    async speak(text) {
+    async speak(text, signal) {
       live++;
       try {
-        return await inOrder(text);
+        return await inOrder(text, signal);
       } finally {
         live--;
         void work();
@@ -103,9 +113,21 @@ export async function loadVoice(dir = VOICE_DIR): Promise<Voice | null> {
     prepare(texts) {
       // The newest request replaces the old one: the cook has moved on.
       queue = texts.flatMap(splitForSpeech).filter((t) => !cache.has(t));
-      void work();
+      clearTimeout(delay);
+      delay = setTimeout(() => void work(), PREPARE_DELAY_MS);
+      delay.unref();
     },
   };
+}
+
+/** Turns down everything above about 2.5 kHz, where a voice sounds sharp or hissy. */
+export function soften(samples: Float32Array): Float32Array {
+  const a = 1 - Math.exp((-2 * Math.PI * 2500) / SAMPLE_RATE);
+  let low = 0;
+  return samples.map((x) => {
+    low += a * (x - low);
+    return low + BRIGHTNESS * (x - low);
+  });
 }
 
 /** The model pads its output. Cutting the quiet start makes every reply begin sooner. */

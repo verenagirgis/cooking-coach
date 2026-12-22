@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cleanForSpeech, splitForSpeech } from "../src/core/speech.ts";
-import { toWav, trimSilence } from "../src/server/kokoro.ts";
+import { soften, toWav, trimSilence } from "../src/server/kokoro.ts";
 
 describe("cleanForSpeech", () => {
   it.each([
@@ -33,6 +33,14 @@ describe("audio", () => {
     const cut = trimSilence(samples);
     expect(cut.length).toBeLessThan(6_000);
     expect(cut).toContain(0.5);
+  });
+  it("softens high notes but keeps low ones", () => {
+    const level = (hz: number) => {
+      const out = soften(Float32Array.from({ length: 24_000 }, (_, i) => Math.sin((2 * Math.PI * hz * i) / 24_000)));
+      return Math.max(...out.subarray(1000));
+    };
+    expect(level(200)).toBeGreaterThan(0.97);
+    expect(level(8000)).toBeLessThan(0.75);
   });
   it("writes a 24 kHz mono WAV", () => {
     const wav = toWav(new Float32Array([0, 1, -2]));
