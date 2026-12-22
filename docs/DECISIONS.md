@@ -10,7 +10,7 @@ One entry per significant choice. "What would change it" matters most: it says w
 
 | | Latency | Cost | Accuracy | Browser support |
 |---|---|---|---|---|
-| A. Browser recognition and synthesis, Claude between | Medium: three stages in a row | Speech is free; only Claude tokens | Good in quiet; no tuning for kitchens beyond phrase hints | Recognition is not in every browser. Chrome is the target |
+| A. Browser recognition and synthesis, Claude between | Medium: three stages in a row | Speech is free; only Claude tokens | Good in quiet; little control over noise or cooking words | Recognition is not in every browser. Chrome is the target |
 | B. Realtime speech-to-speech API (another vendor) | Lowest: one model, handles interruption | Highest: billed for audio both ways | Strong, hears tone; harder to log and test | Any browser with WebRTC |
 | C. Hosted streaming recognition and voices, Claude between | Low to medium | Per minute and per character | Best for noise and custom words | Any browser with a microphone |
 
