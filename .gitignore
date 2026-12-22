@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dependencies, builds, caches
+node_modules/
+dist/
+coverage/
+.cache/
+.vite/
+*.tsbuildinfo
+*.log
+.DS_Store
