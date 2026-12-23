@@ -20,7 +20,7 @@ import express from "express";
 import { build } from "vite";
 import { percentile } from "../src/core/stats.ts";
 import { createApp } from "../src/server/app.ts";
-import { loadVoice } from "../src/server/kokoro.ts";
+import { loadVoice } from "../src/server/voice.ts";
 import type { LatencySample } from "../src/web/useCoach.ts";
 import { option, save } from "./shared.ts";
 

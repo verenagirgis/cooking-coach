@@ -285,3 +285,21 @@ Turning Haiku's thinking off made it faster (0.61 s) but it sometimes spoke its 
 **Tradeoffs.** Replies are longer, so a cook in a hurry hears more words. "Repeat that" leaves the comforting line out, and the cook can interrupt at any time. The filter is a word list, so it will miss some things and drop some harmless lines.
 
 **What would change it.** Cooks saying it talks too much.
+
+## D20. A hosted voice is an option, with the local one as backup
+
+**Context.** After D15 and D19 the words were warm, but the local voice still did not sound human enough. An 82-million-parameter model has a ceiling.
+
+**Options.** (1) Stay local. (2) A larger open model, such as Chatterbox: free, but a much bigger download, and untested for live speed on a laptop. (3) A hosted voice: ElevenLabs, Cartesia or similar.
+
+**Choice.** 3, using ElevenLabs, switched on only when a key is set. The model is `eleven_v4_turbo`, which they describe as their most expressive real-time one.
+
+**Why.** Expressiveness was the complaint, and reviews put ElevenLabs near the top for it. Keeping it optional means anyone can still run the project with one key.
+
+**What changed because it is paid.** The local voice prepares every step in advance because that is free. This one prepares only the next reply or two. Audio is cached, so repeating a step costs nothing.
+
+**What changed because it is remote.** It can fail. One failure switches to the local voice for five minutes, because a voice that changes with every sentence is worse than a plain one.
+
+**Tradeoffs.** A second vendor, a cost per meal, and the coach's replies leave the computer. This gives up part of what D1 and D15 were for, which is why it is not the default.
+
+**What would change it.** An open model that sounds as good and keeps up on a laptop.

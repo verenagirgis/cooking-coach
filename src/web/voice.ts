@@ -1,7 +1,7 @@
 /** Speech in and out, using the browser's Web Speech API. The only file that knows about audio. */
 import { isStopCommand } from "../core/router.ts";
 import { TurnTaker, type Utterance } from "../core/listening.ts";
-import { isEcho, splitForSpeech } from "../core/speech.ts";
+import { isEcho, splitForSpeech, splitOpener } from "../core/speech.ts";
 
 // TypeScript's DOM types do not cover recognition, so this declares the parts used here.
 interface RecognitionResult { readonly isFinal: boolean; readonly 0: { readonly transcript: string } }
@@ -219,24 +219,25 @@ export class Speaker {
   private playing = false;
   private stopCurrent: (() => void) | null = null;
   private fetches = new AbortController();
-  private natural = false;
+  /** How the server cuts replies, or null if it has no voice of its own. */
+  private split: ((text: string) => string[]) | null = null;
   private onSpeaking: (speaking: boolean) => void;
 
   constructor(onSpeaking: (speaking: boolean) => void) {
     this.onSpeaking = onSpeaking;
-    void fetch("/api/voice").then((r) => r.json()).then((v) => { this.natural = v.natural === true; }, () => {});
+    void fetch("/api/voice").then((r) => r.json()).then((v) => { this.split = v.split === "opener" ? splitOpener : v.split ? splitForSpeech : null; }, () => {});
   }
 
   /** Browsers only allow sound after a tap, so this runs inside the first one. */
   unlock() {
     void audioContext().resume();
-    if (!this.natural && "speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+    if (!this.split && "speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
   }
 
   say(text: string, onStart?: () => void) {
-    splitForSpeech(text).forEach((piece, i) => {
+    (this.split ?? splitForSpeech)(text).forEach((piece, i) => {
       // Fetching every piece now means the next one is ready when this one ends.
-      const audio = this.natural ? fetchSpeech(piece, this.fetches.signal) : null;
+      const audio = this.split ? fetchSpeech(piece, this.fetches.signal) : null;
       audio?.catch(() => {}); // handled when its turn comes
       const entry: Piece = { text: piece, audio, spokenUntil: Infinity, ...(i === 0 && onStart ? { onStart } : {}) };
       this.queue.push(entry);

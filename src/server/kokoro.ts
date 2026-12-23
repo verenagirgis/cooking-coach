@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { splitForSpeech } from "../core/speech.ts";
+import { cachedVoice, type Voice } from "./voice.ts";
 
 export const VOICE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.cache/kokoro");
 const FILES = { model: "model_quantized.onnx", tokenizer: "tokenizer.json", voice: "af_heart.bin" };
@@ -16,22 +16,12 @@ const SAMPLE_RATE = 24_000;
 const SPEED = 0.85;
 /** How much of the sharp upper range to keep. Less sounds softer; too little sounds muffled. */
 const BRIGHTNESS = 0.55;
-/** A moment for the browser to ask for the reply itself before background work takes the processor. */
-const PREPARE_DELAY_MS = 400;
 const STYLE_SIZE = 256;
 const MAX_TOKENS = 509;
-const CACHE_LIMIT = 200;
 const OPENERS = ["Of course.", "Oh, not to worry, that happens to everyone.", "Let me see.", "There's nothing on the timer just now."];
 
-export interface Voice {
-  /** Rejects without doing the work if `signal` is aborted before its turn comes. */
-  speak(text: string, signal?: AbortSignal): Promise<Buffer>;
-  /** Makes audio ahead of time, in the background, so it can start at once when needed. */
-  prepare(texts: string[]): void;
-}
-
-export async function loadVoice(dir = VOICE_DIR): Promise<Voice | null> {
-  if (process.env.VOICE === "off" || !Object.values(FILES).every((f) => existsSync(path.join(dir, f)))) return null;
+export async function loadKokoro(dir = VOICE_DIR): Promise<Voice | null> {
+  if (!Object.values(FILES).every((f) => existsSync(path.join(dir, f)))) return null;
   const [{ InferenceSession, Tensor }, { phonemize }] = await Promise.all([import("onnxruntime-node"), import("phonemizer")]);
   const model = await InferenceSession.create(path.join(dir, FILES.model), { intraOpNumThreads: 4 });
   const vocab: Record<string, number> = JSON.parse(readFileSync(path.join(dir, FILES.tokenizer), "utf8")).model.vocab;
@@ -58,66 +48,11 @@ export async function loadVoice(dir = VOICE_DIR): Promise<Voice | null> {
     return toWav(soften(trimSilence(output[model.outputNames[0]!]!.data as Float32Array)));
   }
 
-  const cache = new Map<string, Promise<Buffer>>();
-  const make = (text: string): Promise<Buffer> => {
-    const known = cache.get(text);
-    if (known) {
-      cache.delete(text); // re-adding keeps recently used audio longest
-      cache.set(text, known);
-      return known;
-    }
-    const audio = synthesise(text);
-    cache.set(text, audio);
-    audio.catch(() => cache.delete(text));
-    if (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value!);
-    return audio;
-  };
-
-  // Two pieces at once would slow each other down, and the first one is what the cook is waiting for.
-  let lastLive: Promise<unknown> = Promise.resolve();
-  const inOrder = (text: string, signal?: AbortSignal) => {
-    if (cache.has(text)) return make(text);
-    const audio = lastLive.then(() => {
-      signal?.throwIfAborted(); // the cook interrupted, so nobody will hear this
-      return make(text);
-    });
-    lastLive = audio.catch(() => {});
-    return audio;
-  };
-
-  let live = 0;
-  let queue: string[] = [];
-  let preparing = false;
-  let delay: ReturnType<typeof setTimeout> | undefined;
-  const work = async () => {
-    if (preparing) return;
-    preparing = true;
-    // Background work never starts while someone is waiting for a reply.
-    while (queue.length && live === 0) await make(queue.shift()!).catch(() => {});
-    preparing = false;
-  };
-
+  const voice = cachedVoice(synthesise, { name: "Kokoro", split: "sentences", prepareAtMost: Infinity, oneAtATime: true });
   // Replies often open with one of these, so the voice can start at once while the rest is made.
   // This also gets the slow first run out of the way before anyone is waiting.
-  for (const opener of OPENERS) await make(opener);
-  return {
-    async speak(text, signal) {
-      live++;
-      try {
-        return await inOrder(text, signal);
-      } finally {
-        live--;
-        void work();
-      }
-    },
-    prepare(texts) {
-      // The newest request replaces the old one: the cook has moved on.
-      queue = texts.flatMap(splitForSpeech).filter((t) => !cache.has(t));
-      clearTimeout(delay);
-      delay = setTimeout(() => void work(), PREPARE_DELAY_MS);
-      delay.unref();
-    },
-  };
+  for (const opener of OPENERS) await voice.speak(opener);
+  return voice;
 }
 
 /** Turns down everything above about 2.5 kHz, where a voice sounds sharp or hissy. */

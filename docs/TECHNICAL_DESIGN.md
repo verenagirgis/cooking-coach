@@ -48,7 +48,7 @@ flowchart LR
     REDUCER --> STORE[(In-memory sessions)]
     FETCH[URL fetcher<br/>SSRF guard] --> PARSE[Recipe parser<br/>grounding checks]
     PARSE --> STORE
-    STORE -->|likely replies| VOICE[Kokoro voice<br/>audio cache]
+    STORE -->|likely replies| VOICE[Voice: ElevenLabs or Kokoro<br/>audio cache]
   end
   TTS <-->|WAV per sentence| VOICE
   API <-->|NDJSON stream| TURN
@@ -193,7 +193,8 @@ What the design does about each stage it controls:
 | Microphone blocked | Clear message with the fix; typing works |
 | Recogniser stops (Chrome ends sessions on its own) | Restarted while listening is on, with backoff |
 | The browser never finalises a phrase | The end-of-turn logic acts anyway, and ignores a late duplicate |
-| The natural voice is missing or fails | Each sentence falls back to the browser's voice |
+| ElevenLabs fails or runs out of credit | The local voice takes over for 5 minutes, then it tries again |
+| The local voice is missing or fails too | Each sentence falls back to the browser's voice |
 | The app hears its own voice | Echo cancellation, then a text filter that drops transcripts matching what is being spoken |
 | The cook interrupts | Speech stops, the running request is aborted, the new turn starts |
 | Claude times out or errors | A spoken apology; step commands and timers still work, because the fast path does not use Claude |
@@ -206,9 +207,9 @@ What the design does about each stage it controls:
 
 - **Microphone.** Opened by a click, closed by a click or on leaving the page. The app never records, stores or uploads audio itself.
 - **Where audio goes.** Chrome's recogniser sends audio to Google by default. The UI says this and offers on-device recognition where the browser supports it.
-- **The coach's voice.** Made on the server's own machine. No text goes to a speech vendor. The model files are pinned to one revision and checked by SHA-256.
+- **The coach's voice.** By default made on the server's own machine, so no text goes to a speech vendor. If an ElevenLabs key is set, the coach's replies go to ElevenLabs, which may keep them; its zero-retention mode is for enterprise customers. Microphone audio is never sent there. The model files are pinned to one revision and checked by SHA-256.
 - **What reaches Anthropic.** Recipe text and transcribed words. Claude Opus 5.6, used for parsing, requires 30-day retention.
-- **API key.** Read from the environment on the server. Never sent to the browser.
+- **API keys.** Read from the environment on the server. Never sent to the browser.
 - **URL fetching (SSRF).** Only http and https on default ports. Every resolved address must be public, checked inside the connection's own DNS lookup so a second lookup cannot return a different answer. Redirects are re-checked. Time and size are capped.
 - **Prompt injection.** A recipe page may contain instructions. The recipe is marked as data, but the real protection is that the tools can only change this cooking session: no network, no files, no messages.
 - **Logs.** Method, path, status and duration. No transcripts or recipes.

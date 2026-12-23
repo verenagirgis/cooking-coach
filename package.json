@@ -17,7 +17,8 @@
     "eval:commands": "node --env-file-if-exists=.env evals/run-commands.ts",
     "eval:parsing": "node --env-file-if-exists=.env evals/run-parsing.ts",
     "eval:voice": "node --env-file-if-exists=.env evals/run-voice.ts",
-    "voice:install": "node scripts/install-voice.ts"
+    "voice:install": "node scripts/install-voice.ts",
+    "voice:audition": "node --env-file-if-exists=.env scripts/audition-voices.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

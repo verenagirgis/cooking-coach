@@ -65,6 +65,12 @@ export function cleanForSpeech(text: string): string {
   return s.replace(/\s+/g, " ").trim();
 }
 
+/** The first sentence, so speech starts soon, then all the rest in one piece, so it flows. */
+export function splitOpener(text: string): string[] {
+  const [first, ...rest] = splitForSpeech(text);
+  return first === undefined ? [] : rest.length ? [first, rest.join(" ")] : [first];
+}
+
 /**
  * Cuts text into the pieces that are voiced one by one. A sentence is voiced whole,
  * because cutting it at commas makes the voice sound like it is reading a list.

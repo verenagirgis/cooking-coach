@@ -7,7 +7,7 @@ import { cleanForSpeech } from "../core/speech.ts";
 import { describeStep, welcome } from "../core/tools.ts";
 import { newConversation, runTurn, type TurnEvent } from "./coach.ts";
 import { MAX_RECIPE_CHARS, UserError, fetchRecipeText } from "./fetchRecipe.ts";
-import type { Voice } from "./kokoro.ts";
+import type { Voice } from "./voice.ts";
 import { parseRecipe } from "./parseRecipe.ts";
 import { SessionStore } from "./sessions.ts";
 
@@ -16,7 +16,7 @@ const NewSession = z.union([
   z.object({ text: z.string().max(MAX_RECIPE_CHARS) }),
   z.object({ url: z.string().max(2000) }),
 ]);
-const Speech = z.object({ text: z.string().trim().min(1).max(400) });
+const Speech = z.object({ text: z.string().trim().min(1).max(2000) });
 const Turn = z.object({ text: z.string().trim().min(1).max(500) });
 /** What the buttons on screen may do. They use the same reducer as the voice tools. */
 const UiAction = z.discriminatedUnion("type", [
@@ -54,7 +54,7 @@ export function createApp(client: Anthropic, voice: Voice | null = null) {
     next();
   });
 
-  app.get("/api/voice", (_req, res) => void res.json({ natural: voice !== null }));
+  app.get("/api/voice", (_req, res) => void res.json({ split: voice?.split ?? null }));
 
   app.post("/api/speech", async (req, res) => {
     const input = Speech.safeParse(req.body);
@@ -66,7 +66,7 @@ export function createApp(client: Anthropic, voice: Voice | null = null) {
       if (gone.signal.aborted) return null;
       throw err;
     });
-    if (audio) res.type("audio/wav").set("cache-control", "no-store").send(audio);
+    if (audio) res.type(audio.subarray(0, 4).toString("latin1") === "RIFF" ? "audio/wav" : "audio/mpeg").set("cache-control", "no-store").send(audio);
   });
 
   app.post("/api/sessions", async (req, res) => {

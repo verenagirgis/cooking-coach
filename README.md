@@ -31,6 +31,12 @@ npm run dev
 
 Open http://localhost:5173. Without a key, the sample recipe and exact commands such as "next" and "go back" still work.
 
+### A more human voice (optional)
+
+The free voice runs on your computer. For a more expressive one, create an [ElevenLabs](https://elevenlabs.io) account, put its key in `.env` as `ELEVENLABS_API_KEY`, and run `npm run voice:audition` to record a few voices. Put the id of the one you like in `ELEVENLABS_VOICE_ID` and restart.
+
+It is charged by the character ($0.04 per 1,000 with the default model, in December 2026), and the coach's replies are sent to ElevenLabs. Your microphone audio is not. If it fails, the free voice takes over.
+
 Recipe parsing uses Claude Opus 5.6, which requires 30-day data retention on your Anthropic account. Set `PARSER_MODEL` or `COACH_MODEL` in `.env` to use other models.
 
 ## Tests and evals
@@ -50,7 +56,7 @@ The command and parsing evals and the `model` voice set call the API and cost mo
 
 | Check | Result |
 |---|---|
-| Unit tests | 192 of 192 pass |
+| Unit tests | 199 of 199 pass |
 | Voice, exact commands: understood and carried out | 6 of 6 |
 | Voice, exact commands: end of speech to start of reply | p50 0.91 s, p95 1.22 s |
 | Voice, requests Claude answers: understood and carried out | 6 of 6 |
@@ -88,7 +94,7 @@ Voice figures are from an Apple M4 Pro, with six synthetic phrases in a quiet re
 ## How it's documented
 
 - [Technical design](docs/TECHNICAL_DESIGN.md): architecture, data model, tools, latency budget, failure modes
-- [Decisions](docs/DECISIONS.md): 19 choices, the alternatives, and what would change each one
+- [Decisions](docs/DECISIONS.md): 20 choices, the alternatives, and what would change each one
 - [Study guide](docs/STUDY_GUIDE.md): interview questions and answers
 
 ## Credits
