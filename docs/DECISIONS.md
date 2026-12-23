@@ -267,3 +267,21 @@ Turning Haiku's thinking off made it faster (0.61 s) but it sometimes spoke its 
 | Hosted voice service | Best | Per character, second key | Medium, and text goes to another vendor |
 
 **Recommendation.** One language first, with built-in voices, to find out whether people use it. Upgrade the voice after that.
+
+## D19. Warmth goes around the facts, never inside them
+
+**Context.** The coach should feel like cooking with your mum. The first replies were correct and cold: "Step 2 of 6. Warm 1 tablespoon of olive oil."
+
+**Options.** (1) Let Claude phrase every reply. (2) Wrap each fact in warm sentences from code. (3) As 2, plus one comforting line per step, written by Claude while it reads the recipe.
+
+**Choice.** 3.
+
+**Why.** Option 1 sounds most natural but adds a model call to "next" and lets the model restate amounts. Writing the comforting line in advance keeps "next" instant, and the line still fits the dish: "Keep an eye on it, because garlic turns quickly."
+
+**Guardrail.** Those lines are the model's own words, so code drops any that contain a number, a time, or words about doneness and safety. While testing, one said the beef would "lose its pinkness", which a cook could take as a sign that it is done. That is now blocked, and is a unit test. We also removed our own line, "I'll keep an eye on it, so you don't have to". The coach cannot see the pan.
+
+**Rhythm matters as much as words.** We used to cut long sentences at commas so the voice could start sooner. It sounded like someone reading a list. Sentences are now voiced whole, and short warm openers cover the wait.
+
+**Tradeoffs.** Replies are longer, so a cook in a hurry hears more words. "Repeat that" leaves the comforting line out, and the cook can interrupt at any time. The filter is a word list, so it will miss some things and drop some harmless lines.
+
+**What would change it.** Cooks saying it talks too much.

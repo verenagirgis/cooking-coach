@@ -178,7 +178,7 @@ Pour 2 personnes
 Ajoutez le bouillon et 1/2 cuillère à café de thym, puis laissez mijoter une demi-heure.`,
     expected: {
       title: /onion soup/i, servings: 2,
-      ingredients: [["onions", 500, "g"], ["oil", 2, "tbsp"], ["butter", null, null], ["broth", 1, "l"], ["thyme", 0.5, "tsp"]],
+      ingredients: [["onions", 500, "g"], ["oil", 2, "tbsp"], ["butter", null, null], ["beef", 1, "l"], ["thyme", 0.5, "tsp"]],
       steps: [2, 5], timings: [[1800, 1800], [1800, 1800]], amounts: ["1/2 teaspoon"], absent: /mijoter|remuant/i,
     },
   },

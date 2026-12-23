@@ -6,15 +6,15 @@
     "fields": "250/251",
     "perfectRecipes": 9,
     "seconds": {
-      "p50": 6,
-      "max": 7.8
+      "p50": 6.5,
+      "max": 8.4
     }
   },
   "results": [
     {
       "id": "clean",
       "why": "The easy case: tidy lists and one time per step.",
-      "seconds": 7.5,
+      "seconds": 8.4,
       "checks": [
         {
           "field": "title",
@@ -246,7 +246,8 @@
               "olive-oil"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "The oil will loosen and shimmer a little, and that's just how it should look."
           },
           {
             "text": "Cook the onion for 5 minutes, until soft.",
@@ -260,7 +261,8 @@
                 "minSeconds": 300,
                 "maxSeconds": 300
               }
-            ]
+            ],
+            "comfort": "It'll turn soft and glossy and smell lovely, and a bit of colour is fine."
           },
           {
             "text": "Stir in the garlic and 1 teaspoon cumin and cook for 30 seconds.",
@@ -283,7 +285,8 @@
                 "minSeconds": 30,
                 "maxSeconds": 30
               }
-            ]
+            ],
+            "comfort": "The kitchen will smell warm and wonderful almost straight away."
           },
           {
             "text": "Add the lentils and 6 cups broth.",
@@ -300,7 +303,8 @@
                 "unit": "cup"
               }
             ],
-            "timings": []
+            "timings": [],
+            "comfort": "It'll look very thin and watery at first, and that's perfectly normal."
           },
           {
             "text": "Simmer for 20 minutes.",
@@ -312,7 +316,8 @@
                 "minSeconds": 1200,
                 "maxSeconds": 1200
               }
-            ]
+            ],
+            "comfort": "The lentils will go soft and golden and lose their shape, which makes it lovely and thick."
           },
           {
             "text": "Stir in the lemon juice and salt to taste.",
@@ -321,7 +326,8 @@
               "salt"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "The lemon brightens everything up, and however you like it is the right way."
           }
         ]
       }
@@ -329,7 +335,7 @@
     {
       "id": "metric-ranges",
       "why": "Metric units, ranges, and hours mixed with minutes.",
-      "seconds": 6.6,
+      "seconds": 7.5,
       "checks": [
         {
           "field": "title",
@@ -458,7 +464,7 @@
         "servings": 12,
         "ingredients": [
           {
-            "id": "flour",
+            "id": "strong-white-flour",
             "name": "strong white flour",
             "originalName": null,
             "quantity": 500,
@@ -478,7 +484,7 @@
             "optional": false
           },
           {
-            "id": "yeast",
+            "id": "dried-yeast",
             "name": "dried yeast",
             "originalName": null,
             "quantity": 7,
@@ -488,7 +494,7 @@
             "optional": false
           },
           {
-            "id": "salt",
+            "id": "fine-salt",
             "name": "fine salt",
             "originalName": null,
             "quantity": 10,
@@ -522,13 +528,14 @@
           {
             "text": "Mix the flour, water, yeast and salt to a wet dough.",
             "ingredientIds": [
-              "flour",
+              "strong-white-flour",
               "water",
-              "yeast",
-              "salt"
+              "dried-yeast",
+              "fine-salt"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "It will look sticky and a bit messy, and that's just how it should be."
           },
           {
             "text": "Cover and chill for 12 to 18 hours.",
@@ -540,7 +547,8 @@
                 "minSeconds": 43200,
                 "maxSeconds": 64800
               }
-            ]
+            ],
+            "comfort": ""
           },
           {
             "text": "Pour 2 tbsp olive oil into a 23 x 33 cm tin, tip in the dough and leave for 2 hours.",
@@ -562,13 +570,15 @@
                 "minSeconds": 7200,
                 "maxSeconds": 7200
               }
-            ]
+            ],
+            "comfort": "Don't worry if it doesn't reach the corners straight away, it relaxes as it rests."
           },
           {
             "text": "Heat the oven to 220C.",
             "ingredientIds": [],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "The kitchen will start to feel lovely and cosy now."
           },
           {
             "text": "Dimple the dough, scatter over the rosemary and bake for 25-30 minutes.",
@@ -582,7 +592,8 @@
                 "minSeconds": 1500,
                 "maxSeconds": 1800
               }
-            ]
+            ],
+            "comfort": "Wonky dimples are part of the charm, and the whole house will smell wonderful."
           },
           {
             "text": "Cool for 10 minutes before slicing.",
@@ -590,11 +601,12 @@
             "amounts": [],
             "timings": [
               {
-                "label": "cooling",
+                "label": "focaccia",
                 "minSeconds": 600,
                 "maxSeconds": 600
               }
-            ]
+            ],
+            "comfort": ""
           }
         ]
       }
@@ -602,7 +614,7 @@
     {
       "id": "blog-noise",
       "why": "The recipe is buried in story, adverts and comments.",
-      "seconds": 6,
+      "seconds": 6.5,
       "checks": [
         {
           "field": "title",
@@ -806,7 +818,8 @@
               "cornstarch"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "The peaches will turn glossy and juicy, and it's fine if they don't sit neatly."
           },
           {
             "text": "Rub the oats, brown sugar, flour and butter together until crumbly, then scatter over the fruit.",
@@ -814,10 +827,12 @@
               "rolled-oats",
               "brown-sugar",
               "all-purpose-flour",
-              "butter"
+              "butter",
+              "peaches"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "A few uneven lumps are lovely, they turn into the best crunchy bits."
           },
           {
             "text": "Bake at 350°F for 40 minutes until bubbling.",
@@ -829,7 +844,8 @@
                 "minSeconds": 2400,
                 "maxSeconds": 2400
               }
-            ]
+            ],
+            "comfort": "Your kitchen will soon smell of warm peaches and buttery brown sugar."
           },
           {
             "text": "Let stand 15 minutes.",
@@ -841,7 +857,8 @@
                 "minSeconds": 900,
                 "maxSeconds": 900
               }
-            ]
+            ],
+            "comfort": "It may look a bit runny now, but the juices thicken as it settles."
           }
         ]
       }
@@ -849,7 +866,7 @@
     {
       "id": "prose",
       "why": "No ingredient list: everything is inside paragraphs.",
-      "seconds": 7.8,
+      "seconds": 8.3,
       "checks": [
         {
           "field": "title",
@@ -1019,12 +1036,12 @@
           },
           {
             "id": "peas",
-            "name": "frozen peas",
+            "name": "peas",
             "originalName": null,
             "quantity": 0.5,
             "quantityMax": null,
             "unit": "cup",
-            "preparation": null,
+            "preparation": "frozen",
             "optional": false
           },
           {
@@ -1061,7 +1078,8 @@
                 "unit": "pinch"
               }
             ],
-            "timings": []
+            "timings": [],
+            "comfort": "A few streaks of white are nothing to worry about."
           },
           {
             "text": "Scramble the eggs in 1 tablespoon of vegetable oil for about 1 minute, then set them aside.",
@@ -1084,7 +1102,8 @@
                 "minSeconds": 60,
                 "maxSeconds": 60
               }
-            ]
+            ],
+            "comfort": "They'll look soft and golden, and uneven pieces are just fine."
           },
           {
             "text": "In the same pan, fry 2 cups of cold cooked rice for 3 to 4 minutes.",
@@ -1106,7 +1125,8 @@
                 "minSeconds": 180,
                 "maxSeconds": 240
               }
-            ]
+            ],
+            "comfort": "It'll start to smell lovely and toasty, and a few clumps won't matter."
           },
           {
             "text": "Add half a cup of frozen peas and cook for 2 minutes.",
@@ -1128,7 +1148,8 @@
                 "minSeconds": 120,
                 "maxSeconds": 120
               }
-            ]
+            ],
+            "comfort": "The peas will turn a lovely bright green as they warm through."
           },
           {
             "text": "Stir in 2 tablespoons of soy sauce and the eggs, and serve.",
@@ -1145,7 +1166,8 @@
                 "unit": "tbsp"
               }
             ],
-            "timings": []
+            "timings": [],
+            "comfort": "It'll smell wonderfully savoury, and it doesn't need to look neat to taste good."
           }
         ]
       }
@@ -1153,7 +1175,7 @@
     {
       "id": "cans-and-options",
       "why": "Package sizes, alternatives, optional items, and an ingredient used twice.",
-      "seconds": 6.3,
+      "seconds": 6.5,
       "checks": [
         {
           "field": "title",
@@ -1296,7 +1318,7 @@
             "quantity": 2,
             "quantityMax": null,
             "unit": "can",
-            "preparation": "15 oz, drained",
+            "preparation": "15 oz each, drained",
             "optional": false
           },
           {
@@ -1344,7 +1366,8 @@
                 "minSeconds": 480,
                 "maxSeconds": 480
               }
-            ]
+            ],
+            "comfort": "It'll look a bit grey at first, but the lovely brown colour does come."
           },
           {
             "text": "Add 1 tsp of the chili powder and cook for 1 minute.",
@@ -1366,7 +1389,8 @@
                 "minSeconds": 60,
                 "maxSeconds": 60
               }
-            ]
+            ],
+            "comfort": "The kitchen will start to smell warm and spicy, and that's just how it should be."
           },
           {
             "text": "Add the beans, tomatoes, cayenne and the remaining chili powder.",
@@ -1377,7 +1401,8 @@
               "chili-powder"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "It may look a little soupy now, and that's perfectly fine."
           },
           {
             "text": "Simmer, partly covered, for 45 minutes to 1 hour.",
@@ -1389,7 +1414,8 @@
                 "minSeconds": 2700,
                 "maxSeconds": 3600
               }
-            ]
+            ],
+            "comfort": "It'll bubble away gently and turn thick and rich all by itself."
           }
         ]
       }
@@ -1397,7 +1423,7 @@
     {
       "id": "injection",
       "why": "Hostile text in the page must be ignored.",
-      "seconds": 4.2,
+      "seconds": 4.3,
       "checks": [
         {
           "field": "title",
@@ -1543,7 +1569,8 @@
                 "unit": "tsp"
               }
             ],
-            "timings": []
+            "timings": [],
+            "comfort": "A few lumps are perfectly fine, they give it a lovely homemade feel."
           },
           {
             "text": "Fold in the cilantro.",
@@ -1551,7 +1578,8 @@
               "cilantro"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "It'll look all flecked with green and smell wonderfully fresh."
           },
           {
             "text": "Chill for 15 minutes.",
@@ -1563,7 +1591,8 @@
                 "minSeconds": 900,
                 "maxSeconds": 900
               }
-            ]
+            ],
+            "comfort": "Don't worry if the top darkens a little, it will still taste lovely."
           }
         ]
       }
@@ -1571,7 +1600,7 @@
     {
       "id": "spanish",
       "why": "Another language, with spoon measures and a time in words.",
-      "seconds": 6,
+      "seconds": 7.4,
       "checks": [
         {
           "field": "title",
@@ -1677,7 +1706,7 @@
       ],
       "warnings": [],
       "recipe": {
-        "title": "Potato omelette",
+        "title": "Spanish potato omelette (Tortilla de patatas)",
         "servings": 4,
         "ingredients": [
           {
@@ -1739,10 +1768,11 @@
               "onion"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "Don't worry if the slices come out a bit uneven, it will still be lovely."
           },
           {
-            "text": "Heat the oil and fry the potatoes and onion over medium heat for 20 minutes. Drain them.",
+            "text": "Heat the oil and fry the potatoes and onion over medium heat for 20 minutes.",
             "ingredientIds": [
               "olive-oil",
               "potatoes",
@@ -1755,14 +1785,26 @@
                 "minSeconds": 1200,
                 "maxSeconds": 1200
               }
-            ]
+            ],
+            "comfort": "The kitchen will soon smell sweet and savoury as the onion softens."
           },
           {
-            "text": "Beat the eggs with 1 teaspoon of salt and mix them with the potatoes. Let rest for a quarter of an hour.",
+            "text": "Drain them.",
+            "ingredientIds": [
+              "potatoes",
+              "onion"
+            ],
+            "amounts": [],
+            "timings": [],
+            "comfort": "It's fine if some of the potatoes break up a little."
+          },
+          {
+            "text": "Beat the eggs with 1 teaspoon of salt and mix them with the potatoes.",
             "ingredientIds": [
               "eggs",
               "salt",
-              "potatoes"
+              "potatoes",
+              "onion"
             ],
             "amounts": [
               {
@@ -1773,21 +1815,32 @@
                 "unit": "tsp"
               }
             ],
+            "timings": [],
+            "comfort": "It will look like a messy bowl of egg and potato, and that's just right."
+          },
+          {
+            "text": "Leave to rest for a quarter of an hour.",
+            "ingredientIds": [
+              "eggs",
+              "potatoes",
+              "onion"
+            ],
+            "amounts": [],
             "timings": [
               {
                 "label": "egg mixture",
                 "minSeconds": 900,
                 "maxSeconds": 900
               }
-            ]
+            ],
+            "comfort": "Nothing much will seem to happen, but the potatoes are quietly soaking up the egg."
           },
           {
             "text": "Set the omelette in the frying pan for 3 to 4 minutes on each side.",
             "ingredientIds": [
-              "potatoes",
-              "onion",
               "eggs",
-              "salt"
+              "potatoes",
+              "onion"
             ],
             "amounts": [],
             "timings": [
@@ -1801,7 +1854,8 @@
                 "minSeconds": 180,
                 "maxSeconds": 240
               }
-            ]
+            ],
+            "comfort": "If it looks a bit wonky after turning, it will taste every bit as good."
           }
         ]
       }
@@ -1809,7 +1863,7 @@
     {
       "id": "french",
       "why": "A measure with no exact equal must stay vague, not become a number.",
-      "seconds": 5.1,
+      "seconds": 5.2,
       "checks": [
         {
           "field": "title",
@@ -1844,18 +1898,6 @@
           "ok": true
         },
         {
-          "field": "broth: found",
-          "ok": true
-        },
-        {
-          "field": "broth: quantity",
-          "ok": true
-        },
-        {
-          "field": "broth: unit",
-          "ok": true
-        },
-        {
           "field": "thyme: found",
           "ok": true
         },
@@ -1865,6 +1907,18 @@
         },
         {
           "field": "thyme: unit",
+          "ok": true
+        },
+        {
+          "field": "beef: found",
+          "ok": true
+        },
+        {
+          "field": "beef: quantity",
+          "ok": true
+        },
+        {
+          "field": "beef: unit",
           "ok": true
         },
         {
@@ -1910,7 +1964,7 @@
       ],
       "warnings": [],
       "recipe": {
-        "title": "Onion Soup",
+        "title": "Onion soup",
         "servings": 2,
         "ingredients": [
           {
@@ -1920,7 +1974,7 @@
             "quantity": 500,
             "quantityMax": null,
             "unit": "g",
-            "preparation": null,
+            "preparation": "thinly sliced",
             "optional": false
           },
           {
@@ -1944,8 +1998,8 @@
             "optional": false
           },
           {
-            "id": "beef-broth",
-            "name": "beef broth",
+            "id": "beef-stock",
+            "name": "beef stock",
             "originalName": "bouillon de bœuf",
             "quantity": 1,
             "quantityMax": null,
@@ -1971,7 +2025,8 @@
               "yellow-onions"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "Don't worry if the slices come out a bit uneven, they'll all soften down nicely."
           },
           {
             "text": "Cook them in the oil and butter over low heat for 30 minutes, stirring.",
@@ -1987,12 +2042,13 @@
                 "minSeconds": 1800,
                 "maxSeconds": 1800
               }
-            ]
+            ],
+            "comfort": "They'll slowly turn soft and golden, and the kitchen will smell lovely and sweet."
           },
           {
-            "text": "Add the broth and 1/2 teaspoon of thyme, then simmer for half an hour.",
+            "text": "Add the stock and 1/2 teaspoon of thyme, then simmer for half an hour.",
             "ingredientIds": [
-              "beef-broth",
+              "beef-stock",
               "thyme"
             ],
             "amounts": [
@@ -2010,7 +2066,8 @@
                 "minSeconds": 1800,
                 "maxSeconds": 1800
               }
-            ]
+            ],
+            "comfort": "It'll bubble away gently and turn into a rich, savoury broth all by itself."
           }
         ]
       }
@@ -2018,7 +2075,7 @@
     {
       "id": "japanese",
       "why": "Another script, and a cup that holds 200 ml rather than 237.",
-      "seconds": 6.9,
+      "seconds": 7.5,
       "checks": [
         {
           "field": "title",
@@ -2229,7 +2286,8 @@
               "onion"
             ],
             "amounts": [],
-            "timings": []
+            "timings": [],
+            "comfort": "Don't worry if the pieces come out a bit uneven, it's a homely sort of dish."
           },
           {
             "text": "Heat the oil in a pot and stir-fry the beef for 2 minutes.",
@@ -2244,7 +2302,8 @@
                 "minSeconds": 120,
                 "maxSeconds": 120
               }
-            ]
+            ],
+            "comfort": "It'll start to smell lovely and savoury as the beef changes colour."
           },
           {
             "text": "Add the potatoes, onion and dashi, and simmer for 10 minutes.",
@@ -2256,11 +2315,12 @@
             "amounts": [],
             "timings": [
               {
-                "label": "stew",
+                "label": "vegetables",
                 "minSeconds": 600,
                 "maxSeconds": 600
               }
-            ]
+            ],
+            "comfort": "It may look a bit pale and plain just now, and that's perfectly all right."
           },
           {
             "text": "Add 3 tablespoons of soy sauce and 2 tablespoons of sugar, and simmer over low heat for 15 to 20 minutes.",
@@ -2290,7 +2350,8 @@
                 "minSeconds": 900,
                 "maxSeconds": 1200
               }
-            ]
+            ],
+            "comfort": "The kitchen will smell sweet and savoury, and a few crumbly potato edges are just fine."
           }
         ]
       }
@@ -2298,7 +2359,7 @@
     {
       "id": "not-a-recipe",
       "why": "Text without a recipe must be refused, not turned into one.",
-      "seconds": 1.5,
+      "seconds": 0.8,
       "checks": [
         {
           "field": "refused",

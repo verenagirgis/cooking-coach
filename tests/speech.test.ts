@@ -18,8 +18,12 @@ describe("splitForSpeech", () => {
   it("cuts at sentences but not inside decimals", () => {
     expect(splitForSpeech("Add 1.5 cups. Then stir!")).toEqual(["Add 1.5 cups.", "Then stir!"]);
   });
-  it("breaks long sentences without losing words", () => {
-    const long = "Step 3 of 6: heat the oil in a large pan over a medium heat, add the chicken skin side down, and cook until it is deep golden brown.";
+  it("keeps an ordinary sentence whole, so it sounds natural", () => {
+    const s = "Mix the buttermilk with 1 teaspoon of the salt, add the chicken, and let it soak for 20 minutes.";
+    expect(splitForSpeech(s)).toEqual([s]);
+  });
+  it("breaks very long sentences without losing words", () => {
+    const long = "Step 3 of 6: heat the oil in a large pan over a medium heat, add the chicken skin side down, and cook until it is deep golden brown, then turn it over and do the same again.";
     const pieces = splitForSpeech(long);
     expect(pieces.length).toBeGreaterThan(1);
     expect(pieces.join(" ")).toBe(long);
@@ -31,7 +35,7 @@ describe("audio", () => {
     const samples = new Float32Array(48_000);
     samples[24_000] = 0.5;
     const cut = trimSilence(samples);
-    expect(cut.length).toBeLessThan(6_000);
+    expect(cut.length).toBeLessThan(10_000);
     expect(cut).toContain(0.5);
   });
   it("softens high notes but keeps low ones", () => {

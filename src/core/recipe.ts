@@ -38,6 +38,7 @@ export const StepSchema = z.object({
   ingredientIds: z.array(z.string()).describe("ids of every ingredient used in this step."),
   amounts: z.array(AmountSchema).describe("Ingredient amounts written in the step text. Exclude temperatures, times and pan sizes."),
   timings: z.array(TimingSchema).describe("Durations the cook must wait. Empty if none."),
+  comfort: z.string().describe("One short, reassuring sentence a mum would add while cooking this step beside them, such as what it will look or smell like, or that it's fine if it isn't perfect. Under 20 words, everyday speech. No numbers, times, temperatures, new ingredients, instructions, safety advice, pet names or exclamation marks."),
 });
 
 export const RecipeSchema = z.object({
@@ -57,6 +58,10 @@ export const words = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").split(/[^a-z0-9]+/).filter(Boolean).map(stem);
 
 const plain = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+
+const NUMBERS = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|half|quarter|degrees?|minutes?|seconds?|hours?|cups?|spoons?|(table|tea)spoons?)\b/i;
+const SAFETY = /\b(safe|safety|raw|pink\w*|undercooked|done|no longer|cooked through|bacteria|poison\w*|thermometer|fridge|leave (it|them) out)\b/i;
+export const isSafeComfort = (s: string) => s.length <= 160 && !NUMBERS.test(s) && !SAFETY.test(s);
 
 /**
  * Finds what a schema cannot: invented ingredients, dangling references, and
@@ -95,7 +100,9 @@ export function checkRecipe(recipe: Recipe, source: string): { recipe: Recipe; w
     const timings = step.timings
       .filter((t) => t.minSeconds > 0)
       .map((t) => ({ ...t, maxSeconds: Math.max(t.minSeconds, t.maxSeconds) }));
-    return { ...step, amounts, timings, ingredientIds: step.ingredientIds.filter((id) => ids.has(id)) };
+    // These words are the model's own, so nothing a cook could act on wrongly may slip in.
+    const comfort = isSafeComfort(step.comfort) ? step.comfort.trim() : "";
+    return { ...step, comfort, amounts, timings, ingredientIds: step.ingredientIds.filter((id) => ids.has(id)) };
   });
 
   return { recipe: { ...recipe, ingredients, steps }, warnings };

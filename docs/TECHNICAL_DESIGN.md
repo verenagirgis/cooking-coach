@@ -96,7 +96,7 @@ sequenceDiagram
 ```ts
 Recipe     { title, servings: number|null, ingredients: Ingredient[], steps: Step[] }
 Ingredient { id, name, originalName: string|null, quantity, quantityMax, unit: Unit|null, preparation, optional }
-Step       { text, ingredientIds: string[], amounts: Amount[], timings: Timing[] }
+Step       { text, ingredientIds: string[], amounts: Amount[], timings: Timing[], comfort: string }
 Amount     { text, quantity, quantityMax, unit }     // verbatim substring of Step.text
 Timing     { label, minSeconds, maxSeconds }
 
@@ -183,7 +183,7 @@ What the design does about each stage it controls:
 - **Model.** Skipped when the command is exact. The second call is skipped when the tool can answer. Prompts are cached, and the first sentence is spoken while the rest streams.
 - **Voice.** Whole-sentence synthesis takes 0.4 to 1.2 s, so the server prepares the likely replies in advance: this step, the next, the previous, each timer's announcement, then all other steps. Common openers ("Of course.") are always ready and cover the wait for the next sentence. Audio for an interrupted reply is dropped, and preparation waits for live replies. Those two rules cut the model path's p95 from 4.63 s to 2.59 s.
 
-**How it is measured, and its blind spot.** In use, the app's clock starts when the transcript last changed, because the Web Speech API reports no reliable end of speech. That is later than the moment the cook stops talking, so the figure on screen (0.32 s p50) flatters the app. The voice eval plays a recording whose end is known and reports the true figure too. Quote the true one. Neither includes the sound card's own delay.
+**How it is measured, and its blind spot.** In use, the app's clock starts when the transcript last changed, because the Web Speech API reports no reliable end of speech. That is later than the moment the cook stops talking, so the figure on screen (0.32 s p50) flatters the app. The voice eval plays a recording whose end is known and reports the true figure too. Quote the true one. Neither includes the sound card's own delay. Repeat runs of the true figure differed by about half a second, because the test does not know exactly when the fake microphone starts the recording. Treat it as approximate.
 
 ## 9. Failure modes
 

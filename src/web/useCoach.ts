@@ -1,3 +1,5 @@
+import { cleanForSpeech } from "../core/speech.ts";
+import { welcome } from "../core/tools.ts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isStopCommand } from "../core/router.ts";
 import { isDone, reduce, timerDoneText, type Action, type Session } from "../core/session.ts";
@@ -112,6 +114,17 @@ export function useCoach(id: string, initial: Loaded) {
       void loadSession(id).then(accept, () => {});
     }
   }, [accept, id, report]);
+
+  // Say hello once, the first time the cook turns on listening at the start of a recipe.
+  const greeted = useRef(initial.session.stepIndex > 0);
+  useEffect(() => {
+    if (listenState !== "on" || greeted.current) return;
+    greeted.current = true;
+    if (session.stepIndex > 0 || session.finished) return;
+    const text = cleanForSpeech(welcome(session));
+    addLine("coach", text);
+    speaker.say(text);
+  }, [listenState, session, addLine, speaker]);
 
   // The clock, and the announcement when a timer ends.
   const announced = useRef(new Set(initial.session.timers.filter((t) => isDone(t, initial.now)).map((t) => `${t.id}:${t.endsAt}`)));

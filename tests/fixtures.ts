@@ -17,6 +17,7 @@ export const pancakes: Recipe = {
   steps: [
     {
       text: "Whisk 2 cups flour with 2 tablespoons sugar in a 9-inch bowl.",
+      comfort: "",
       ingredientIds: ["flour", "sugar"],
       amounts: [
         { text: "2 cups", ingredientId: "flour", ...q(2, "cup") },
@@ -26,12 +27,14 @@ export const pancakes: Recipe = {
     },
     {
       text: "Stir in the buttermilk, eggs and butter. Rest the batter for 10 minutes.",
+      comfort: "",
       ingredientIds: ["buttermilk", "eggs", "butter"],
       amounts: [],
       timings: [{ label: "batter", minSeconds: 600, maxSeconds: 600 }],
     },
     {
       text: "Cook each pancake for 2 to 3 minutes per side at 350°F.",
+      comfort: "",
       ingredientIds: [],
       amounts: [],
       timings: [{ label: "pancakes", minSeconds: 120, maxSeconds: 180 }],

@@ -54,7 +54,7 @@ Exact commands never reach the model. Most other requests take one call instead 
 ## Latency
 
 **12. How did you measure latency, and do you trust the number?**
-The app measures from when the transcript last changed, because that's all the browser exposes. That is later than when the person stopped talking, so it looks too good: 0.32 seconds against a true 0.91. I found this by playing recordings whose exact end I knew through a real Chrome. I quote the 0.91. It's from only six phrases, so I treat the p95 as roughly the worst case seen. *(Design §8)*
+The app measures from when the transcript last changed, because that's all the browser exposes. That is later than when the person stopped talking, so it looks too good: 0.32 seconds against a true 0.91. I found this by playing recordings whose exact end I knew through a real Chrome. The recording's start isn't perfectly aligned either, so repeat runs vary by about half a second and I call it approximate. When asked, I quote the 0.91. It's from only six phrases, so I treat the p95 as roughly the worst case seen. *(Design §8)*
 
 **13. Where does the time go, and what would you improve next?**
 About 0.55 seconds passes before Chrome reports the last word, 0.3 is my wait to be sure you've finished, and the rest is a few milliseconds. The first is the browser's, so improving it means changing the recogniser. I could shorten my 0.3 second wait, but I would cut people off more often. When Claude answers, it adds about 0.9 seconds and the browser takes longer to settle, for 2.4 in total. The slowest replies used to take 4.6 seconds, because the voice was still working on sentences from interrupted replies. Dropping that work brought them to 2.6.
@@ -74,7 +74,7 @@ They fail for different reasons and have different fixes. The wrong tool usually
 The first command of each session was ignored. I had assumed a recording problem, but logging the browser's events showed Chrome had heard "next step" correctly and never sent its "final" signal. So I stopped waiting for that signal: a known command runs once it has been stable for 300 milliseconds. Then I had to make sure a late signal couldn't run it twice. The fix also made every other command faster. *(D16)*
 
 **18. Tell me about a time you changed direction after feedback.**
-The first voice was the browser's built-in one, and the feedback was that it should sound soothing and natural. I tried a small open model, but its standard package was slower than real time and brought in vulnerable dependencies. Running the model directly was about three times faster and fixed both. I also rewrote the sentences, because the wording was part of what sounded cold. *(D15)*
+The first voice was the browser's built-in one, and the feedback was that it should sound soothing and natural. I tried a small open model, but its standard package was slower than real time and brought in vulnerable dependencies. Running the model directly was about three times faster and fixed both. The next feedback was that it should feel like cooking with your mum, and that was mostly about words, not sound. So I wrapped each instruction in warm sentences and kept the amounts in code. *(D15, D19)*
 
 ## Customer judgement
 

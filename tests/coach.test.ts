@@ -52,7 +52,7 @@ describe("fast path", () => {
     const r = await turn(client, "Next.");
     expect(requests).toHaveLength(0);
     expect(r.done).toMatchObject({ path: "fast", modelCalls: 0 });
-    expect(r.said[0]).toMatch(/^Step 2 of 6/);
+    expect(r.said[0]).toMatch(/Warm 1 tablespoon/);
     expect(r.conversation.session.stepIndex).toBe(1);
   });
 });
@@ -62,7 +62,7 @@ describe("model path", () => {
     const { client, requests } = fakeClient(tools(use("set_timer", { label: "pasta", duration_seconds: 540 })));
     const r = await turn(client, "set a timer for the pasta");
     expect(requests).toHaveLength(1);
-    expect(r.said).toEqual(["Of course. 9 minutes for the pasta, starting now. I'll let you know."]);
+    expect(r.said).toEqual(["Of course. 9 minutes for the pasta. I'll call you when it's time."]);
     expect(r.conversation.session.timers).toHaveLength(1);
   });
 
@@ -126,7 +126,7 @@ describe("model path", () => {
     const { client } = fakeClient(new Error("network down"));
     const c = newConversation(createSession(sampleRecipe));
     await expect(turn(client, "why is it so", c)).rejects.toThrow("network down");
-    expect((await turn(client, "next", c)).said[0]).toMatch(/^Step 2/);
+    expect((await turn(client, "next", c)).said[0]).toMatch(/Warm 1 tablespoon/);
   });
 });
 

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { sampleRecipe } from "../core/sample.ts";
 import { createSession, reduce, RuleError, timerDoneText, type Action, type Session } from "../core/session.ts";
 import { cleanForSpeech } from "../core/speech.ts";
-import { describeStep } from "../core/tools.ts";
+import { describeStep, welcome } from "../core/tools.ts";
 import { newConversation, runTurn, type TurnEvent } from "./coach.ts";
 import { MAX_RECIPE_CHARS, UserError, fetchRecipeText } from "./fetchRecipe.ts";
 import type { Voice } from "./kokoro.ts";
@@ -36,9 +36,9 @@ function failureMessage(err: unknown): string {
 
 /** What the cook is most likely to hear next, most likely first. */
 function likelyReplies(session: Session): string[] {
-  const at = (action: Action) => describeStep(reduce(session, action));
-  const others = session.recipe.steps.map((_, stepIndex) => at({ type: "goto", stepIndex }));
-  return [describeStep(session), at({ type: "next" }), ...session.timers.map((t) => timerDoneText(t.label)), at({ type: "back" }), ...others].map(cleanForSpeech);
+  const at = (action: Action, how: "next" | "again" | "jump") => describeStep(reduce(session, action), how);
+  const others = session.recipe.steps.map((_, stepIndex) => at({ type: "goto", stepIndex }, "jump"));
+  return [at({ type: "next" }, "next"), describeStep(session), ...session.timers.map((t) => timerDoneText(t.label)), at({ type: "back" }, "again"), ...others].map(cleanForSpeech);
 }
 
 export function createApp(client: Anthropic, voice: Voice | null = null) {
@@ -74,13 +74,13 @@ export function createApp(client: Anthropic, voice: Voice | null = null) {
     if (!input.success) throw new UserError("Paste a recipe or a link to one. Very long pages need to be cut down to the recipe.");
     if ("sample" in input.data) {
       const session = createSession(sampleRecipe);
-      voice?.prepare(likelyReplies(session));
+      voice?.prepare([cleanForSpeech(welcome(session)), ...likelyReplies(session)]);
       return void res.json({ id: store.create(newConversation(session)), session, warnings: [], now: Date.now() });
     }
     const text = "url" in input.data ? await fetchRecipeText(input.data.url) : input.data.text;
     const { recipe, warnings } = await parseRecipe(client, text);
     const session = createSession(recipe);
-    voice?.prepare(likelyReplies(session));
+    voice?.prepare([cleanForSpeech(welcome(session)), ...likelyReplies(session)]);
     res.json({ id: store.create(newConversation(session)), session, warnings, now: Date.now() });
   });
 

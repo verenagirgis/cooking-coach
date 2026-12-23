@@ -21,7 +21,7 @@ const PREPARE_DELAY_MS = 400;
 const STYLE_SIZE = 256;
 const MAX_TOKENS = 509;
 const CACHE_LIMIT = 200;
-const OPENERS = ["Of course.", "Not to worry.", "Let me see.", "No timers are running."];
+const OPENERS = ["Of course.", "Oh, not to worry, that happens to everyone.", "Let me see.", "There's nothing on the timer just now."];
 
 export interface Voice {
   /** Rejects without doing the work if `signal` is aborted before its turn comes. */
@@ -136,7 +136,7 @@ export function trimSilence(samples: Float32Array): Float32Array {
   const first = samples.findIndex(loud);
   if (first < 0) return samples.subarray(0, 0);
   const last = samples.findLastIndex(loud);
-  return samples.subarray(Math.max(0, first - SAMPLE_RATE * 0.02), Math.min(samples.length, last + SAMPLE_RATE * 0.22));
+  return samples.subarray(Math.max(0, first - SAMPLE_RATE * 0.02), Math.min(samples.length, last + SAMPLE_RATE * 0.35));
 }
 
 export function toWav(samples: Float32Array): Buffer {

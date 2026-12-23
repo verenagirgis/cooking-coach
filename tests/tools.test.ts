@@ -37,12 +37,12 @@ describe("validation gate", () => {
 
 describe("what the cook hears", () => {
   it("reads steps with scaled amounts", () => {
-    expect(say("navigate", { action: "repeat", step: null }, doubled)).toBe("Step 1 of 3. Whisk 4 cups flour with a quarter of a cup sugar in a 9-inch bowl.");
-    expect(say("navigate", { action: "back", step: null })).toMatch(/^You're already at the start/);
+    expect(say("navigate", { action: "repeat", step: null }, doubled)).toBe("Of course. Whisk 4 cups flour with a quarter of a cup sugar in a 9-inch bowl.");
+    expect(say("navigate", { action: "back", step: null })).toMatch(/^This is the very first step/);
   });
   it("answers amounts at the current scale", () => {
-    expect(say("get_ingredient_amount", { ingredient: "butter" }, doubled)).toBe("half a cup of unsalted butter, melted.");
-    expect(say("get_ingredient_amount", { ingredient: "eggs" }, doubled)).toBe("4 eggs.");
+    expect(say("get_ingredient_amount", { ingredient: "butter" }, doubled)).toBe("You'll want half a cup of unsalted butter, melted.");
+    expect(say("get_ingredient_amount", { ingredient: "eggs" }, doubled)).toBe("You'll want 4 eggs.");
     expect(say("get_ingredient_amount", { ingredient: "salt" })).toContain("doesn't give an amount");
   });
   it("scales by servings", () => {
@@ -71,7 +71,7 @@ describe("timers", () => {
   });
   it("reports time left", () => {
     expect(say("get_timers", { label: null }, withTimers("pasta"))).toBe("Let me see. 5 minutes left for the pasta.");
-    expect(say("get_timers", { label: null })).toBe("No timers are running.");
+    expect(say("get_timers", { label: null })).toBe("There's nothing on the timer just now.");
   });
 });
 

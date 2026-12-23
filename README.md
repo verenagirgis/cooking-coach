@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/verenagirgis/cooking-coach/actions/workflows/ci.yml/badge.svg)](https://github.com/verenagirgis/cooking-coach/actions/workflows/ci.yml)
 
-A hands-free cooking coach. Paste a recipe or a link, then cook by voice: "next", "set a timer for the pasta", "I don't have buttermilk", "double the recipe". It answers in a calm, natural voice that runs on your own machine.
+A hands-free cooking coach. Paste a recipe or a link, then cook by voice: "next", "set a timer for the pasta", "I don't have buttermilk", "double the recipe". It talks you through the recipe like a mum in the kitchen: patient, reassuring, and honest when something is a guess.
 
 ![The cooking screen: the current step in large type, an ingredient checklist and voice controls](docs/screenshot.png)
 
@@ -50,7 +50,7 @@ The command and parsing evals and the `model` voice set call the API and cost mo
 
 | Check | Result |
 |---|---|
-| Unit tests | 184 of 184 pass |
+| Unit tests | 192 of 192 pass |
 | Voice, exact commands: understood and carried out | 6 of 6 |
 | Voice, exact commands: end of speech to start of reply | p50 0.91 s, p95 1.22 s |
 | Voice, requests Claude answers: understood and carried out | 6 of 6 |
@@ -72,6 +72,8 @@ The accuracy figures are for the default models: Claude Sonnet 5.6 for coaching 
 
 Time and cost come from the final-prompt runs, except Opus, which is from the first. Haiku costs a tenth as much but skipped parts of requests and answered background chatter.
 
+**The voice timings are approximate.** Repeat runs differed by about half a second (a median of 0.45 s to 0.91 s for exact commands), because the test's clock does not always line up with the start of the recording. Treat every voice timing as rough until that is fixed.
+
 Voice figures are from an Apple M4 Pro, with six synthetic phrases in a quiet recording. That is a small sample, and a kitchen will be harder.
 
 ## Limitations
@@ -86,7 +88,7 @@ Voice figures are from an Apple M4 Pro, with six synthetic phrases in a quiet re
 ## How it's documented
 
 - [Technical design](docs/TECHNICAL_DESIGN.md): architecture, data model, tools, latency budget, failure modes
-- [Decisions](docs/DECISIONS.md): 18 choices, the alternatives, and what would change each one
+- [Decisions](docs/DECISIONS.md): 19 choices, the alternatives, and what would change each one
 - [Study guide](docs/STUDY_GUIDE.md): interview questions and answers
 
 ## Credits

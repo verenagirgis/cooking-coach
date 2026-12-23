@@ -48,7 +48,7 @@ export const secondsLeft = (timer: Timer, now: number) => Math.max(0, Math.ceil(
 export const isDone = (timer: Timer, now: number) => timer.endsAt <= now;
 
 /** Shared, so the server can prepare the audio before the timer ends. */
-export const timerDoneText = (label: string) => `Your ${label} timer is up. Time to have a look.`;
+export const timerDoneText = (label: string) => `That's the time up on your ${label}. Go and have a look, there's no panic.`;
 
 function uniqueLabel(timers: Timer[], label: string): string {
   const taken = new Set(timers.map((t) => t.label));

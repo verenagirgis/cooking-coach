@@ -66,18 +66,17 @@ export function cleanForSpeech(text: string): string {
 }
 
 /**
- * Cuts text into the pieces that are voiced one by one. The first piece decides
- * how long the cook waits, so long sentences also break at a colon or comma.
+ * Cuts text into the pieces that are voiced one by one. A sentence is voiced whole,
+ * because cutting it at commas makes the voice sound like it is reading a list.
+ * Only a very long one is cut. Warm openers are short, so they hide the wait.
  */
 export function splitForSpeech(text: string): string[] {
   const sentences = text.match(/.+?(?:[.!?](?=\s|$)|$)/gs)?.map((x) => x.trim()).filter(Boolean) ?? [];
-  return sentences.flatMap((sentence, i) => {
-    // The very first piece may be shorter, because the cook is waiting for it.
-    if (sentence.length <= (i === 0 ? 60 : 90)) return [sentence];
+  return sentences.flatMap((sentence) => {
+    if (sentence.length <= 160) return [sentence];
     const pieces: string[] = [];
     for (const clause of sentence.split(/(?<=[,:;])\s+/)) {
-      const limit = i === 0 && pieces.length === 1 && pieces[0]!.length >= 20 ? 0 : 70;
-      if (pieces.length && pieces.at(-1)!.length + clause.length < limit) pieces.push(`${pieces.pop()} ${clause}`);
+      if (pieces.length && pieces.at(-1)!.length + clause.length < 120) pieces.push(`${pieces.pop()} ${clause}`);
       else pieces.push(clause);
     }
     return pieces;

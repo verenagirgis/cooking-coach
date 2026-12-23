@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkRecipe, findIngredients, renderStep } from "../src/core/recipe.ts";
+import { checkRecipe, isSafeComfort, findIngredients, renderStep } from "../src/core/recipe.ts";
 import { pancakes } from "./fixtures.ts";
 
 const source = "all-purpose flour granulated sugar buttermilk eggs unsalted butter salt";
@@ -73,4 +73,9 @@ describe("translated recipes", () => {
   }, "材料\n牛肉 200g").warnings;
   it("accepts an ingredient whose original name is in the source, in any script", () => expect(translated("牛肉")).toEqual([]));
   it("flags an ingredient the source never named", () => expect(translated("豚肉")[0]).toContain("豚肉"));
+});
+
+describe("comforting lines", () => {
+  it.each(["You'll smell it when it's ready.", "Don't worry if it looks a bit rough."])("keeps: %s", (s) => expect(isSafeComfort(s)).toBe(true));
+  it.each(["Give it ten minutes.", "Add 2 more.", "A little pink is fine.", "It's ready when it loses its pinkness.", "It's safe to leave it out."])("drops: %s", (s) => expect(isSafeComfort(s)).toBe(false));
 });
